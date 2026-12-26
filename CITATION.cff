@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using its results."
+type: software
+title: "The Bukh-Conlon conjecture for trees whose non-roots form a linear forest"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+version: "2026-12-26"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "The Bukh-Conlon conjecture for trees whose non-roots form a linear forest"
+  year: 2026
+  month: 12

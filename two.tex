@@ -1,0 +1,179 @@
+\section{Density two}\label{sec:two}
+
+At density two, marking every position is possible but not
+compulsory. For example three consecutive positions may carry
+two, zero and two roots. The middle position may then have to be
+recovered from its two neighbours. We arrange that each time
+this happens, the cost of listing its possible images is
+cancelled by a saving at a different position with two roots.
+
+\begin{proposition}\label{prop:two}
+Let a balanced piece have density two. If each position without
+a root has interior degree two, the upper bound in
+Theorem~\ref{thm:main} holds with either prescription.
+\end{proposition}
+
+\subsection{Matching positions}
+
+Give position $v$ weight $r_v-1$, where $r_v$ is its number of
+roots. The total weight is one and by \eqref{eq:balance} each
+connected set has weight at most one. Thus the two sides of an
+interior edge have integer weights zero and one. Direct the edge
+towards the side of weight one. Summing the branch weights at $v$
+gives outdegree $2-r_v$. An unmarked position has two outgoing
+edges and no incoming edge. We call it a \emph{source} in this
+section. A sink has two roots.
+
+We induct on the number $m$ of positions, for all fixed powers
+and both prescriptions. On retaining a connected subtree put
+a temporary root at the tail of each lost outgoing edge. Each
+remaining position still accounts for two edges, counting its
+root edges and outgoing interior edges. This gives density two
+and balance. A position that remains unmarked has kept both its
+neighbours. For $m=1$ the power is $K_{2,k}$ with the two roots
+prescribed. Counting pairs of neighbours in \eqref{eq:reg} gives
+the assertion, since $d^2/n\to\infty$.
+
+Match each source to a different sink reachable along the arrows.
+Indeed the forward closure of any nonempty set of sources is a
+forest with no outgoing edges. Summing outdegrees within it
+shows that its sinks outnumber its sources by its number of
+components. Hall's theorem applies.
+
+\subsection{A partition by common neighbourhoods}
+
+Assume a counterexample and regularise as in \sect{sec:setup}
+with $\gamma=1/2$. Put $M=d^2/n\to\infty$. We have $d=o(n)$,
+since positive edge density in a bipartite graph gives every
+fixed complete bipartite subgraph with either prescription by
+counting stars. Moreover any two sets of size $O(d)$ span
+$o(d^2)$ edges between them, uniformly. The initial maximisation
+bounds this number by $O((d/\sqrt n)d^{3/2})$, since the order
+and degree scale after regularisation are comparable to those
+at the maximiser.
+
+In each class of the host choose two distinct witnesses in
+the other class with the largest number of common neighbours
+remaining. Remove the whole set of these neighbours as a part
+and repeat. The process exhausts the class since the minimum
+degree exceeds one. Let $\sigma(v)$ be the size of the part
+containing $v$. For an unordered pair $S$ of distinct vertices
+in one class let $N(S)$ denote its common neighbourhood and
+$h(S)=|N(S)|$. We have
+\begin{equation}\label{eq:score}
+  |N(S)\cap\{\sigma\le t\}|\le t,\qquad
+                  |\{\sigma\le t\}|=O(nt/M).
+\end{equation}
+For the first bound consider the first part of size at most $t$.
+For the second sum the first bound over pairs and use minimum
+degree.
+
+For a pair $S$ obtained by two independent steps from one
+stationary centre we also have
+\begin{equation}\label{eq:pairbound}
+                  h(S)\le C\,m(S),\qquad
+             m(S)=\max_{z\in S}\sigma(z)
+\end{equation}
+outside arbitrarily small loss for sufficiently large fixed $C$.
+Coincidences cost $o(1)$. Count the four-cycles on pairs $S,J$
+in opposite classes to obtain
+\[
+ \sum_S \frac{\binom{h(S)}2}{m(S)}
+  = \sum_J \sum_{\substack{S\subseteq N(J)\\|S|=2}}\frac1{m(S)}
+  \le \sum_J h(J)=O(nd^2).
+\]
+Indeed, sorting $N(J)$ by score, the $i$th score is at least
+$i$ by \eqref{eq:score}. All pairs ending there contribute at
+most one in total. When $h(S)>C m(S)$ with $C\ge2$ the summand
+on the left is at least $Ch(S)/4$. The probability of sampling
+$S$ is $O(h(S)/(nd^2))$, proving \eqref{eq:pairbound}.
+
+\subsection{Ordering the scores}
+
+Sample the positions by the stationary walk. At each sink record
+its part and take the two witnesses as its root images in a fixed
+order. At a position with one root use an ordinary step for that
+label. All images are distinct outside $o(1)$ loss. Given a
+label at one position, another position hits it with probability
+$O(1/d)$ by rerooting. A label collision between different positions
+in the same class requires the second position to be adjacent
+to a specified label after at least two steps. On the last two
+steps this costs $o(1)$ by the bound on edges between sets of
+size $O(d)$, since each pair of steps costs $O(d^{-2})$.
+
+At each position order the scores of the interior neighbours
+weakly, incoming before outgoing. At a source put the successor
+on the way to its matched sink last. These orders hold jointly
+with positive probability. At the start use exchangeability.
+Subsequently one neighbour, the parent in the sampling order,
+is already exposed. Its score has both nonstrict tails of mass
+at least $\varepsilon$ under a fresh step from the current vertex
+outside absolute loss $2\varepsilon$, by reversibility. Take
+$\varepsilon$ smaller than one quarter of the current probability
+bound. Draw the children on the required sides and in order within
+each side, using exchangeability again. There are finitely many
+steps.
+
+Now impose injectivity, \eqref{eq:pairbound} at all sources and
+sink scores $L_s\ge cM$ for sufficiently small fixed $c>0$.
+By \eqref{eq:score} and the preceding bounds we retain positive
+mass. Scores along a directed path are nondecreasing in steps of
+two. Consequently, given both successors of a source, it has at
+most $O(L_s)$ possible images, where $s$ is its matched sink.
+At even distance from $s$ its own score is at most $L_s$ and we
+use \eqref{eq:score}. At odd distance the larger successor score
+is at most $L_s$ and we use \eqref{eq:pairbound}.
+
+\subsection{Recovering the walk}
+
+Our initial data $W$ are the sink parts and the ordinary labels.
+Pass to a positive subevent on which, for every subset of
+positions revealed in addition to $W$, each other position
+is either predicted from this information or has vanishing
+prediction success there. Take the finitely many requests
+successively, retaining successes whenever possible. Vanishing
+success persists under further restriction.
+
+Starting from $W$, recover predicted positions until stuck.
+Every connected component of the unknown positions has a rich
+record by Lemma~\ref{lem:rich}. A sink part determines its two
+labels. New embeddings need only respect those labels. If no
+position in the component has two outgoing exit arrows, we can
+apply Lemma~\ref{lem:register}. In fact, for an arrow going out
+the exterior head has a genuine root since it receives an arrow.
+For an arrow coming in the exterior head has a temporary root
+by the induction rule. At most one genuine reference uses each
+tail. An exterior branch on $j$ positions has $j+1$ genuine
+roots in the first case and $j$ in the second, by its weight.
+Thus each has a nonreference root and the cap of
+Lemma~\ref{lem:register} applies even to isomorphic branches at
+the same tail. The part of a sink is a function of its image.
+Hence before restrictions, given the inner data, all exit steps
+are still fresh and independent. The exterior components satisfy
+the induction hypothesis.
+
+Thus whenever stuck we can reveal a source whose successors are
+known, using the list just proved. Resume prediction. With no
+initially predicted position the whole record would be rich, so
+at most $l\le m-1$ such revelations are needed. The order may
+be fixed from the prediction dichotomy. For fixed $W$ this gives
+$O(\prod_s L_s)$ assignments, using only the sinks matched to
+the revealed sources.
+
+Give each ordinary label the uniform reference law on its class
+and each sink part reference probability proportional to its
+size. Write $\nu$ for their product and $p=d/n$. A specified
+walk of the positions costs $O(n^{-m}p^{-(m-1)})$. Relative to
+its reference probability an ordinary label costs $O(1/p)$,
+since both classes have order $\Theta(n)$. A sink part costs
+at most $n/L_s=p^{-2}M/L_s$. Counting the
+$2m$ edges, the probability of an assignment and initial data $w$
+is at most
+\[
+                 O\left(\nu(w)M^{-m}
+                           \prod_{s\text{ a sink}} M/L_s\right).
+\]
+Each list costs one distinct factor $O(L_s)$, and unused ratios
+$M/L_s$ are at most $1/c$ by our restriction on sink scores. Summing over the assignments and initial
+data gives $O(M^{l-m})=o(1)$, a contradiction. This proves
+Proposition~\ref{prop:two}.

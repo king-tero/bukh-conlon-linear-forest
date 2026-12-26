@@ -1,0 +1,232 @@
+\section{From a walk to disjoint copies}\label{sec:setup}
+
+For $U\subseteq I$ write $e_U$ for the number of edges inside
+$U$ or from $U$ to $R$. By taking complements, balance means
+\begin{equation}\label{eq:balance}
+                     e_U\le\rho |U|\qquad (U\subseteq I).
+\end{equation}
+It is enough to check connected sets, since $e_U$ adds over
+components. Each component of $T-R$ with its incident roots
+is a \emph{piece}. It has density exactly $\rho$, since equality
+holds in \eqref{eq:balance} on the whole interior. It is balanced
+by the same inequality. Its roots are leaves within the piece,
+by acyclicity.
+
+When $\rho=1$ the power is a tree. A bipartite host of sufficiently
+large minimum degree contains it with either prescription, by
+greedy embedding, and pruning gives the linear upper bound.
+We assume $\rho>1$ from now on.
+
+\subsection{The host and the pieces}
+
+Fix $\gamma=1-1/\rho$. If the desired upper bound fails, take
+a sequence of bipartite counterexamples with
+$e(G)/|V(G)|^{1+\gamma}\to\infty$. For the ordinary assertion
+first keep a bipartite subgraph with at least half the edges.
+We can arrange that the order $n$ and degree scale $d$ satisfy
+\begin{equation}\label{eq:reg}
+        d/K\le d(v)\le Kd,\qquad d/n^\gamma\longrightarrow\infty
+\end{equation}
+for a fixed $K$, where $d(v)$ is the degree in the host.
+
+Indeed, maximise edges divided by order to the power $1+\gamma$
+over subgraphs, and write $N$ for the resulting order and $d$
+for its edge count divided by $N$. Those vertices with degree
+above $Ld$ number at most $2N/L$. If they meet half of the edges,
+keep them and sample $\lceil 2N/L\rceil$ of the other vertices.
+The expected number of retained edges is $\Omega(Nd/L)$ on
+$O(N/L)$ vertices, contradicting maximality for large fixed $L$.
+Delete the high vertices, then iteratively remove vertices of
+degree below $d/8$. A positive fraction of the edges remains
+and $n\asymp N$, as required.
+
+A \emph{comparable pruning} retains a positive fraction of the
+edges and has order and degrees comparable to $n,d$, respectively.
+Any subgraph with a positive fraction of the edges contains such
+a pruning, by deleting vertices below a sufficiently small fixed
+multiple of $d$. Degrees, order and comparison constants may change
+by fixed factors in any finite sequence of these operations.
+Throughout, positive probability or positive proportion means
+bounded below by a fixed positive constant. We may pass to
+subsequences. For example, an assertion on all comparable pruned
+subsequences allows the retained fraction to be any fixed
+$\alpha>0$. All implied constants may depend on the fixed tree,
+power, degree ratio and any explicit fixed choices in the argument.
+
+\begin{lemma}\label{lem:glue}
+The prescribed bounds for the pieces give the prescribed bound
+for the tree.
+\end{lemma}
+
+\begin{proof}
+Contract the interiors of the pieces. The resulting tree alternates
+between pieces and roots. Starting at a piece, list the pieces in
+breadth-first order. Each new piece meets the preceding ones only
+at its parent root. We prove the result for successive prefixes
+of the list in every sequence satisfying \eqref{eq:reg}.
+
+For the piece to be added call a candidate image $v$ of the parent
+root bad if a set $S_v$ of at most $|V(T_R^k)|$ other vertices
+meets every prescribed embedding of its power with that root at $v$.
+Only $o(nd)$ edges meet bad images. Otherwise retain those edges
+and delete the ones from each bad $v$ to its own blockers, at
+a total cost of $O(n)$. Select vertices independently with
+probability $1/2$. In the class of the parent root keep selected
+bad images with no selected blocker, and on the other side keep
+all selected vertices. Each remaining edge survives with probability
+bounded below. The prescribed bound for the piece gives an embedding
+in a surviving positive fraction of the edges, contradicting the
+choice of the blockers.
+
+Delete the bad images and embed the earlier pieces by induction in
+a comparable pruning. In the original graph of this step we can now
+add the new piece at its parent root, avoiding every other vertex
+already used.
+\end{proof}
+
+It remains to study one piece. If $\rho>2$, balance at a singleton
+forces at least one root neighbour at every position of interior
+degree at most two. For a path use the prescribed-class
+bound in \cite[Theorem~1]{Q}. For $1<\rho\le2$ each tip is
+marked by balance at a singleton. In a path piece every gap
+therefore has interior degree two, and the roots are exactly
+the leaves. In particular Propositions~\ref{prop:two} and
+\ref{prop:low} apply in their respective ranges.
+
+\subsection{Walks and predictions}
+
+Write $P(v,w)=\ind_{\{vw\in E(G)\}}/d(v)$. In a \emph{stationary
+tree walk}, start at any vertex of the tree with law
+$\pi(v)=d(v)/e(G)$ on the prescribed side, and take independent
+steps with kernel $P$ away from that vertex. The identity
+$\pi(v)P(v,w)=\pi(w)P(w,v)$ makes the choice of start immaterial.
+Each image has its class marginal $\pi$ and every edge is uniform.
+A particular assignment on a connected subtree of $j$ edges has
+probability $O(1/(nd^j))$. The images in a fixed tree are distinct
+except with probability $O(1/d)$. We often use the same letter for
+a vertex and its image when the distinction is clear. For $x,z$
+on the same side let
+\[
+                      h(x,z)=|N(x)\cap N(z)|.
+\]
+
+Given data $W$, we say that a position is \emph{predicted} on
+an event if its image equals a function of $W$ there. The functions
+may vary with the graph. On any positive event choose a largest
+set of jointly predicted positions on a positive subevent along
+a subsequence. Retain this subevent. For each remaining, or
+\emph{free}, position the probability that we are on the retained
+event and a specified guess is right tends to zero, uniformly
+in the guess. This extends to lists of bounded size. Otherwise
+we could predict one more position. The data $W$ will usually
+be all labels.
+
+For a connected set $U$ of positions its \emph{record} consists
+of the labels at $U$ and the images immediately outside $U$
+across interior edges. These edges will be called exits, with
+tails in $U$ and heads outside. A realisation of the record
+embeds $U$, avoiding all recorded vertices and respecting the
+edges to them. We call the record \emph{rich} if it has a
+growing number of pairwise disjoint realisations. In each use
+we choose a common threshold tending to infinity sufficiently
+slowly.
+
+\begin{lemma}\label{lem:rich}
+On a positive event of injective assignments, suppose that the
+record of $U$ is determined by $W$ and each position in $U$
+has vanishing prediction success from $W$ there. Then, outside
+vanishing loss on this event, the record is rich.
+\end{lemma}
+
+\begin{proof}
+For a fixed integer $l$, if there are fewer than $l$ disjoint
+realisations, a maximal packing gives a list of at most
+$(l-1)|U|$ vertices meeting every realisation. Break ties
+deterministically. The list is determined by $W$ and hits at
+least one true position on the event. This costs $o(1)$ by the
+prediction hypothesis. Now let $l$ grow slowly.
+\end{proof}
+
+\subsection{Attaching the remaining branches}\label{sec:reg}
+
+Here is the form of the registration argument of
+\cite[Lemma~3.2]{LD} and \cite[Lemma~4]{Q} that we need.
+The point is to use many possible exterior images from a rich
+record, while keeping all the labels of the exterior branch
+fixed across the copies.
+
+At an exit from $U$, take the component beyond the exit and
+all its labels. Choose one root at its head as a \emph{reference}.
+We may also add a temporary root there as reference if the
+estimate for this enlarged component is available. The image of
+the reference is the old image of the tail. In particular, if
+several exits share a tail, at most one such reference can be a
+genuine root.
+
+\begin{lemma}[Registration]\label{lem:register}
+Suppose the positions of $U$ have the stationary tree law and,
+given their images and labels, all the exit steps are fresh
+independent uniform steps. Suppose each exterior component with
+its reference occurs in every fixed power with the prescribed
+classes on every comparable pruned subsequence. Assume the
+references satisfy the preceding restriction at repeated tails.
+If the record is rich with positive probability, with distinct
+inner labels and old positions, then the desired power occurs.
+\end{lemma}
+
+\begin{proof}
+With no exits use the rich record directly. Otherwise make
+a separate register for each exit. Fix small $\eta>0$ and a large
+integer $l$. One entry, called a group, consists of $l$ copies
+of the exterior component with common roots and otherwise
+disjoint. It registers the $l$ edges from the reference to the
+heads. No edge is used twice within this register. For any
+reference image $v$ and any other vertex $z$, allow at most
+$\eta d$ edges at $v$ in groups using $z$ as a nonreference root.
+
+A maximal register misses only $o(nd)$ edges. For each $v$ at
+most $O(1/\eta)$ vertices $z$ are within $l$ of the cap. Regard
+them as forbidden from $v$. Discard edges between forbidden
+pairs in either direction, costing $O_\eta(n)$ edges. If
+a positive fraction of edges remained unregistered, select
+vertices independently with probability $1/2$ and keep those
+selected vertices with no selected forbidden out-neighbour.
+Each remaining edge survives with probability bounded below
+in terms of $\eta$ and the component. A comparable pruning of
+the surviving unregistered graph contains another group by
+hypothesis. Its vertices avoid the forbidden pairs, so the
+group respects the cap, a contradiction.
+
+Each actual exit edge is uniform and misses its register with
+probability $o(1)$. Given the inner data, the chance of hitting
+a group using a specified nonreference root is $O(\eta)$.
+This handles clashes with the inner labels and old positions.
+It also handles clashes between roots from different groups,
+by exposing one group first. Distinct tails have distinct images
+on the event under consideration.
+
+Given the inner data and the groups reached, the member indices
+are independent uniform choices before any test of richness.
+By disjointness inside a group, a member interior hits a specified
+vertex with probability at most $1/l$. Hence all collisions
+involving the chosen member interiors, including those between
+groups, cost $O(1/l)$. These are absolute probability losses.
+First take $\eta$ sufficiently small and then $l$ sufficiently
+large. Averaging fixes inner data and groups for which a fixed
+positive fraction of the tuples of indices are clean and yield
+rich records.
+
+For $t$ exits each previously used vertex rules out at most
+$t l^{t-1}$ tuples through their interiors. We can therefore
+select $k$ such tuples with disjoint member interiors. For each
+tuple use the rich record to realise $U$ afresh, avoiding all
+reserved roots and used vertices. Its exits reach exactly the
+chosen heads. Discard temporary references, retaining any image
+also used by a genuine root. This gives the required power.
+\end{proof}
+
+The order of the argument matters. We first deduce that the
+\emph{record itself} is rich on positive mass. We can then
+forget any data outside the record, even when those data were
+needed to predict its entries. In particular we never require
+the exit steps to be independent given the success of a predictor.

@@ -1,0 +1,238 @@
+\section{Paths through prescribed neighbourhoods}\label{sec:layers}
+
+The distributions in \eqref{eq:source} will give several
+possible neighbourhoods through which a path can pass. The
+next lemma allows us to choose a different neighbourhood at
+each internal column, using that same choice in every copy.
+A further constraint is that the rows may all be needed in
+a subset specified only later.
+
+\begin{lemma}\label{lem:layers}
+Fix integers $s\ge2$ and $k\ge1$. Let $0<\delta\le1$.
+Let $Y$ be a row set of size comparable to $d\to\infty$.
+A fixed finite palette $\Lambda$ indexes sets $Z_i$ of $O(d)$
+columns in the opposite class of a bipartite graph. The column
+sets may overlap. In layer $i$, each row $y$
+has a probability law $P_i(\cdot\mid y)$ on $Z_i$ supported
+on its neighbours. Suppose that, with $W\to\infty$,
+\begin{equation}\label{eq:layer}
+  \max_{i,y,v}P_i(v\mid y)=o(1),\qquad
+  \sum_{v\in Z_i}\max_y P_i(v\mid y)=O(d/W),\qquad
+                      W^{s+1}/d\to\infty.
+\end{equation}
+The second estimate holds for each $i$. A path of length
+$L=2s+2$ is written
+\[
+                    v_0,y_0,v_1,y_1,\ldots,v_s,y_s,v_{s+1}.
+\]
+We seek $k$ such paths with the same two endpoint columns.
+The rows lie in $Y$, and there are distinct colours
+$i_1,\dots,i_s$ such that in every path both edges at $v_j$
+belong to layer $i_j$ for $1\le j\le s$. All vertices except
+the two shared endpoints must be distinct, including actual
+columns in different layers. The endpoint columns have no layer
+requirement.
+
+For $|\Lambda|$ sufficiently large in terms of $s,k,\delta$ alone,
+there is a random candidate with the following properties.
+Each individual vertex role has maximum atom $o(1)$. Uniformly
+over $Y'\subseteq Y$ of size at least $\delta |Y|$, the candidate
+is valid with all its rows in $Y'$ with probability bounded below.
+In particular it may avoid any bounded list.
+\end{lemma}
+
+The palette size is independent of the comparison constants in
+$|Y|\asymp d$ and $|Z_i|=O(d)$ or in \eqref{eq:layer}. The candidate
+law will depend neither on $Y'$ nor on the cutoff in
+\sect{sec:windows}.
+
+\subsection{A walk that chooses the layers}
+
+For an edge choose a uniform row $y$, a uniform colour $i$
+independently, and a column $v$ with law $P_i(\cdot\mid y)$.
+Keep $(i,v)$ as the column state. Its within-layer marginal
+and reverse step are
+\[
+       \mu_i(v)=\frac1{|Y|}\sum_y P_i(v\mid y),\qquad
+       K_i(y\mid v)=\frac{P_i(v\mid y)}{|Y|\mu_i(v)}
+\]
+on the support. In the stationary walk all column colours
+are independent uniform choices. Given the colour word, each
+row is uniform and each column has its own layer marginal, as
+is seen by starting at any row. The expected maximum reverse
+atom satisfies
+\begin{equation}\label{eq:reverse}
+     \sum_v\mu_i(v)\max_y K_i(y\mid v)
+          =\frac1{|Y|}\sum_v\max_y P_i(v\mid y)=O(1/W).
+\end{equation}
+Together with the forward bound, this implies that every walk
+of fixed length is simple outside $o(1)$ loss by successive
+exposure.
+
+Fix any sequence of proposed subsets $Y'$. Call the walk using
+uniform rows in $Y'$ and the same forward steps the restricted
+walk. Its edge law is the original one conditioned on a row
+in $Y'$. By \eqref{eq:KL} its divergence on an $L$-edge path
+from the ambient law is at most $L\log(1/\delta)$. Thus ambient
+vanishing losses are still vanishing, by \eqref{eq:transfer}.
+A restricted event of probability at least $c>0$ gives ambient
+probability at least
+\[
+            \exp\big(-(L\log(1/\delta)+\log2)/c\big)
+\]
+for the same event with the rows in $Y'$. The bound
+\eqref{eq:reverse} holds for the restricted law as well,
+with at most an extra factor $1/\delta$.
+
+\subsection{Finding an interval to resample}
+
+Use the tests $R_j$ of \sect{sec:windows} computed in the
+\emph{ambient} walk, including the colour word of each window.
+Choose the cutoff on a subsequence. Apply Lemma~\ref{lem:periodic}
+to these tests in a restricted walk starting at a column.
+For example, colour windows of length $L$ by all prefix tests,
+use $L+1$ consecutive windows, and examine the first $L$ edges.
+The event that all tests there depend only on the length and
+starting class has a positive probability bound depending only
+on $L$.
+
+If any window of length at least three within the first $L$
+edges is diffuse on this event, take all its translates by two
+within those edges. They are diffuse and consecutive ones overlap in at
+least an edge. By Lemma~\ref{lem:overlap}, outside vanishing
+loss their union is diffuse. In coordinates $0,\ldots,L$
+it is one of
+\begin{equation}\label{eq:four}
+              [0,L],\quad[0,L-1],\quad[1,L],\quad[1,L-1].
+\end{equation}
+
+Suppose instead there is no such window and no diffuse two-step
+window centred at a row. Then from the two end states and the
+colour word we can list all rows with boundedly many joint
+guesses outside arbitrarily small loss. On any interval of
+length at least three, try every internal index and every
+state with conditional probability at least a fixed small
+$\eta$. Split at that proposal and recurse on the two sides.
+Stop at edges and at two-step windows centred at columns.
+List the middle row on a remaining two-step window. All these
+conditional probabilities are ambient. Equation~\eqref{eq:sep}
+and \eqref{eq:transfer} control the loss on the finitely many
+intervals of the true walk. The depth and list sizes are bounded.
+
+These guesses cannot succeed with positive probability. In the
+restricted walk condition on the word and the first column.
+There are $O(d)$ possible last columns. Require maximum reverse
+atom at most $K/W$ at each departing column. By the restricted
+form of \eqref{eq:reverse} this test costs $O(1/K)$ on average.
+A prescribed row sequence together with the tests costs at most
+$(K/W)^{s+1}$, by integrating out the intervening columns. We
+do not renormalise after the tests. For fixed large $K$ the
+union bound tends to zero by \eqref{eq:layer}.
+
+Consequently, on a subsequence, one interval of \eqref{eq:four}
+or one two-step window centred at a row is diffuse with restricted
+probability at least $c_*>0$. Here $c_*$ depends only on $s$.
+Indeed we may spend half of the periodic probability bound on
+all losses and divide the rest by the number of choices of
+interval. Put $\kappa=(\delta c_*)^{s+1}$ and choose
+\begin{equation}\label{eq:palette}
+                       |\Lambda|\ge 2\binom{s+2}{2}/\kappa .
+\end{equation}
+Then a word of $s+2$ independent colours repeats one with
+probability at most $\kappa/2$.
+
+\subsection{Resampling a long interval}
+
+Choose one of \eqref{eq:four} uniformly and sample its ambient
+stationary walk. Keep any endpoint column as an endpoint of
+the desired paths. If an end of the interval is a row, keep
+the adjacent \emph{old column} as an extra endpoint of the paths.
+These stored columns are at different indices since $s\ge2$.
+
+Fix the old walk except for row endpoints, if present. Make $k$
+independent trials given these data. In each trial redraw any
+row endpoints from the reverse steps at the corresponding
+stored columns. Given the resulting interval ends and its
+colour word, sample a fresh interior of the interval from its
+conditional law. Include the extra endpoint edges. An old
+column kept as an extra endpoint need no longer occur inside
+the interval. Its former colour is now used by a new column.
+
+Each resampled interval has the ambient stationary law. The
+first redraw uses the exact conditional laws of the discarded
+rows, and the second uses the conditional law of the remaining
+interior. If the diffuse interval was one of \eqref{eq:four},
+it is selected with probability at least $1/4$. For this choice first exclude
+repeated colours in the restricted walk. By \eqref{eq:palette} this
+costs at most $\kappa/2\le c_*/2$. Now apply \eqref{eq:transfer}
+to the remaining diffuse event. Diffusion, distinct colours and
+membership of all rows in $Y'$ thus have positive joint ambient
+probability $p$. Conditional independence
+and Jensen's inequality give probability at least $p^k$ for
+success in every trial.
+
+Coincidences of redrawn endpoint rows cost $o(1)$ by
+\eqref{eq:reverse}. Given the interval ends and colours, hitting
+any fixed vertex at an internal index on the diffuse event
+costs at most $\tau$. The colour at that index is specified,
+so this holds for the actual column even when layers overlap.
+We can also condition on the stored walk and the other trials,
+handling their collisions in the same way. Simplicity within
+one interval follows from its stationary marginal. The stored
+columns themselves have vanishing collision probability.
+These bounds are all for intersections with the tests before
+conditioning on success.
+
+\subsection{Resampling the middle rows}
+
+The remaining possibility is a diffuse two-step window with a
+middle row. For column states $v,w$ define $b(v,w)$ to be the
+conditional probability that their middle row lies in $Y'$ and
+passes the ambient diffuse test, under the ambient two-step
+walk. Use zero for a null pair. This is a symmetric weight used
+only to analyse the construction.
+
+For a probability $\nu$ on the column states and $r\ge1$, write
+$m=\int b\,d\nu^2$. We use the path inequality
+\[
+           \int\prod_{j=0}^{r-1} b(v_j,v_{j+1})\,d\nu^{r+1}
+                       \ \ge\ m^r .
+\]
+For $m>0$ glue the edge laws $b\,d\nu^2/m$ to obtain a stationary
+path law $\mu$ with vertex marginal $\lambda$. Jensen's inequality
+after changing measure to $\mu$ bounds the logarithm of the
+left side below by
+\[
+  \E_\mu\log\prod_j b(v_j,v_{j+1})-\KL(\mu\Vert\nu^{r+1})
+       =r\log m+(r-1)\KL(\lambda\Vert\nu),
+\]
+using \eqref{eq:KL}. The case $m=0$ is immediate.
+
+Choose a uniform ambient row $y$ and draw $s+2$ column states
+independently from its forward law $\nu_y$, including the
+colours. The average of $\int b\,d\nu_y^2$ over $y$ is the
+ambient probability of the two-step event. This is at least
+$\delta c_*$ because only the generating middle row was restricted.
+Apply the path inequality at $y$ and Jensen's inequality over
+$y$. The expected product of the $s+1$ consecutive weights is
+at least $\kappa$. Discarding repeated colours costs at most
+$\kappa/2$ in this expectation.
+
+For the candidate, retain $y$, the word and both endpoint states.
+Given these data, draw the internal columns independently in the
+indicated layers at $y$ for each of $k$ trials. For every consecutive
+pair sample its bridge row by the ambient conditional two-step law,
+independently over the pairs and trials. The original $y$ has
+no role in the output. By conditional Jensen the probability
+of distinct colours and success of all the row tests is at least
+$(\kappa/2)^k$. Column collisions cost $o(1)$ by the forward
+atom bound. Given all columns, rows on their diffuse tests meet
+other row draws with loss $O_{s,k}(\tau)$. Each resampled row is
+marginally uniform since its column pair has the original law.
+
+Mix the two constructions with equal probabilities. All roles
+have maximum atom $o(1)$ by their marginal laws. If uniform
+success over $Y'$ failed, choose offending subsets on a
+subsequence. The preceding argument gives positive success for
+one of the two constructions along a further subsequence,
+a contradiction. This proves Lemma~\ref{lem:layers}.

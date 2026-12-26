@@ -1,0 +1,145 @@
+\section{Using two families of distributions}\label{sec:source}
+
+We return to Proposition~\ref{prop:exclude} with $2<Q<3$. We
+shall use the lemma of the preceding section inside a single
+neighbourhood. One family gives paths through several layers.
+The other lets us join all those paths across the remaining
+gaps.
+
+\subsection{Runs of gaps}
+
+Set
+\[
+            a=Q-2,\qquad p=\lceil1/a\rceil-1.
+\]
+Here $p\ge1$ and $1/(p+1)\le a<1/p$. The number $aH$ is
+a positive integer. The first and last gaps are at $3$ and $m-2$ by
+\eqref{eq:round}. The heights $z_i-2i$ lie in $[ia,ia+1]$.
+They start at one and end at $aH$, moving by zero or one.
+A \emph{run} is a maximal consecutive set in the ordered
+gap list belonging to the same class. Each run is a level
+of these heights. At level $b$ there are all the integer indices
+strictly between $(b-1)/a$ and $b/a$, and possibly one or both
+boundary indices. The open interval contains only indices in
+$1,\ldots,H-1$, even when $aH=1$. Thus each run has length $q$
+satisfying
+\begin{equation}\label{eq:runs}
+ p\le q\le
+ \begin{cases}
+ p+1&\text{if }1/a\notin\mathbb Z,\\
+ p+2&\text{if }1/a\in\mathbb Z.
+ \end{cases}
+\end{equation}
+Gap distances are two within a run and three between runs.
+There are no three consecutive marks. By \eqref{eq:scales},
+\begin{equation}\label{eq:W}
+  W=D^a/\xi,\qquad W/d^{a/(1+a)}=\xi^{-1/(1+a)}\to\infty,
+  \qquad W^{p+2}/d\to\infty .
+\end{equation}
+
+\subsection{How the layers arise}
+
+Suppose we have a positive family of sources with $x\in B$,
+using either assignment of class names. Choose one witness
+$w$ for each edge $xF$ of this family. On each admissible row
+$C$ normalise the summands of \eqref{eq:source} to get a law
+$P_F(v\mid C)$ on $N(F)\cap N(C)$. Then
+\begin{equation}\label{eq:channels}
+ \max_{v,C}P_F(v\mid C)\le 1/(cL),\qquad
+                 \sum_v\max_C P_F(v\mid C)\le D/c.
+\end{equation}
+Also $h(F,C)\ge cL$. On any common set of $\Omega(d)$
+admissible rows the layers for distinct labels $F$ therefore
+satisfy Lemma~\ref{lem:layers} for every $s\ge p+1$.
+
+Prune the source edges to a comparable subgraph $G_1$ of $G$.
+Suppose $G_1$ has a second positive family from the same class
+on a subsequence, possibly with different parameters. Choose
+$x$ incident with $\Omega(d)$ new sources. Each new label
+at $x$ admits $\Omega(d)$ rows in $N_{G_1}(x)$. Each of these
+rows in turn serves as an old label at $x$, with $\Omega(d)$
+admissible rows in $N_G(x)$. This is the reason for using two
+families. There is no symmetry assumption between labels and
+admissible rows.
+
+\subsection{Deleting one class of gaps}
+
+Use the prescribed correspondence, so positions in $A$ are rows
+and those in $B$ are columns. Temporarily remove the $B$ gaps
+and set aside any global tips in $B$ with their roots. Each
+remaining segment has marked $A$ ends, possibly coincident.
+An internal $A$ position must be a gap, since otherwise there
+would be three successive marks.
+
+For a single marked row, its power is a star with a common
+column root. Give the centre an auxiliary layer. On any common
+row set $Y$ of size $\asymp d$ draw the centre by its layer
+marginal and the $k$ rows independently by the reverse kernel.
+The rows are uniform marginally, and by Jensen all lie in any
+subset of relative size at least $\delta$ with probability at
+least $\delta^k$. Collisions cost $o(1)$ by \eqref{eq:reverse}.
+
+Each $B$ tip set aside belongs to such a segment, since the
+third position from that end is a $B$ gap. From each of the
+placed rows draw its private tip in a separate layer for that
+tip, using the layer label as the shared root. These draws
+cost $o(1)$ in collisions by \eqref{eq:channels}.
+
+A segment with different ends contains a whole run of $q$ gaps
+in $A$. In fact it must contain a gap, and no internal $B$
+position is a gap. There are $q+1$ marked columns. Including
+the end roots we need $k$ paths of length $2q+4$ with both
+endpoints common. Use Lemma~\ref{lem:layers} with $s=q+1\ge p+1$.
+The layer label of each internal column is its actual root.
+The two endpoint columns are the actual roots of the end rows.
+
+\subsection{Placing the segments}
+
+Colour successive segments alternately first and second. For
+each use of Lemma~\ref{lem:layers} allocate a separate palette,
+and for each auxiliary layer or tip its own label. Before choosing
+any labels, fix $\delta>0$ so small that in every nonempty set
+of old labels at $x$, a fraction at least $\delta$ of those labels
+admit $C'$ for $\Omega(d)$ different $C'\in N_G(x)$. This is
+possible by counting incidences, since each label admits at
+least $\eta d$ rows and $d_G(x)=O(d)$. Thus $\delta$ depends
+only on the old family parameters and degree constants. Use
+\eqref{eq:palette} with this $\delta$ for the first colour
+and with one for the second.
+
+Choose all first-colour labels from the new sources at $x$ with
+a common set $Y$ of $\Omega(d)$ admissible rows in $G_1$.
+Indeed linearly many rows are admitted by a positive fraction
+of the new labels. Each such row survives with probability
+bounded below if we choose the required fixed number of distinct
+labels uniformly. Remove the chosen labels from $Y$.
+
+Sample the first segments independently on $Y$. Include
+independent uniform reserve rows, one for every second-colour
+label. For each of the $\Omega(d)$ vertices $C'$ just described,
+all these rows and reserves can be required to admit $C'$ as
+old labels. Indeed, the permitted rows have relative size at
+least $\delta$. The subset property for each segment and
+independence give positive probability of a valid placement with
+this restriction. Cross-collisions and collisions with fixed data
+cost $o(1)$ by independence and the individual atom bounds. These
+probability bounds are uniform in $C'$.
+
+If there is only one segment this already gives the power, with
+no reserves or second stage. Otherwise, by expectation fix a
+first placement with $\Omega(d)$ common
+admissible rows. Remove used vertices, labels and reserves from
+this common set. The reserves are distinct old labels on the
+remaining rows. Use them for the second segments, avoiding all
+previous data. The second layer edges need only lie in $G$.
+Every connection across a removed $B$ gap now has at least
+$cL$ choices by the old condition \eqref{eq:source}. Complete
+them greedily, obtaining the forbidden power.
+
+Thus after pruning one positive family there cannot be another
+from the same class, even along a subsequence. Absence persists
+on every comparable pruned subsequence, since a witness there
+extends by zero to the larger graph, admissibility can only
+increase and the scales are comparable. Apply this argument to
+each class in turn, pruning only when a positive family exists.
+This completes the proof of Proposition~\ref{prop:exclude}.

@@ -1,0 +1,17 @@
+{
+  "excluded_long_end_run": 18386,
+  "excluded_third_gap": 120988,
+  "full_bounds": 187182,
+  "intervals": 319802,
+  "nonintegral_last_run": 6754,
+  "odd_no_predecessor": 1344,
+  "short_p2_earlier": 287,
+  "short_p2_last": 170,
+  "split_Q_3": 3840,
+  "split_Q_5_over_2": 1056,
+  "split_odd_integer": 5568,
+  "suffix_bounds": 602598,
+  "suffix_equalities": 46095,
+  "unmatched_in_bounds": 37195,
+  "words": 5234
+}

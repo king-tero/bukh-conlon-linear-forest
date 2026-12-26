@@ -1,0 +1,253 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Bukh-Conlon conjecture for trees whose non-roots form a linear forest},pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory},pdfkeywords={Turan numbers, balanced rooted trees, rational exponents, random walks}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\KL}{KL}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Op}{O_{\mathrm{pr}}}
+\newcommand{\op}{o_{\mathrm{pr}}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\title{\bfseries The Bukh--Conlon conjecture for trees\\whose non-roots form a linear forest}
+\author{Bernardo Quintero}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each rational number between one and two, Bukh and Conlon
+constructed a rooted tree and conjectured that its high powers
+realise that Tur\'an exponent. We prove that they do.
+More generally, let $T$ be a balanced
+rooted tree of density $\rho$ whose non-roots induce a disjoint
+union of paths. Identifying the corresponding roots in sufficiently
+many copies of $T$ gives a graph with extremal number of order
+$n^{2-1/\rho}$. The difficulty comes from positions on a path
+that have no root neighbour. Their images can vary even when the
+images on both sides are known. We change how a random walk samples
+the root labels at two consecutive positions to offset this
+ambiguity. For longer stretches without roots we use paths whose
+interiors remain undetermined given their ends.
+
+\end{abstract}
+\begin{quote}\small
+\emph{2020 Mathematics Subject Classification.} 05C35, 05C05, 05D40.\\
+\emph{Keywords.} Tur\'an numbers, balanced rooted trees, graph powers, rational exponents.
+\end{quote}
+
+\section{Which graph realises the exponent?}\label{sec:intro}
+
+Let $T$ be a tree. If we insist that several copies agree on
+some vertices and be disjoint everywhere else, how many edges
+force such a configuration? Bukh and Conlon~\cite[Conjecture~3.1]{BC}
+proposed an answer in terms of the number of edges per vertex
+left free to vary. We prove their conjecture when these free
+vertices form paths.
+
+All graphs are finite and simple. Copies need not be induced.
+Write $\ex(n,F)$ for the largest number of edges in an $n$-vertex
+graph containing no copy of $F$. A \emph{rooted tree} $(T,R)$
+has a nonempty independent set of roots $R$ and nonempty interior
+$I=V(T)\setminus R$. Its \emph{power} $T_R^k$ consists of $k$
+copies of $T$ with corresponding roots identified and all other
+vertices distinct. Its density parameter is $\rho=e(T)/|I|$.
+The tree is \emph{balanced} if every $U\subseteq I$ meets at
+least $\rho|U|$ edges, counting each edge with an endpoint in $U$
+once. In estimates we regard $R$ as part of $T$.
+
+\begin{theorem}\label{thm:main}
+Let $(T,R)$ be balanced. If $T-R$ is a linear forest, then for
+every fixed positive integer $k$,
+\[
+                  \ex(n,T_R^k)=O_{T,k}(n^{2-1/\rho}).
+\]
+In a bipartite host we can prescribe which class of $T$ goes
+to which side, using the same choice in all copies.
+\end{theorem}
+
+A linear forest is a disjoint union of paths, including isolated
+vertices. A root may join several of these paths. For example,
+if the interior is one path, balance imposes an almost even
+spacing on the roots when $1<\rho<2$. At some positions there
+are two rounding choices. The theorem allows all such choices.
+
+\begin{corollary}\label{cor:bc}
+In Theorem~\ref{thm:main}, the ordinary extremal number is $\Theta_{T,k}(n^{2-1/\rho})$ for every
+sufficiently large fixed $k$. In particular, for all integers
+$b>a\ge1$, the tree $T_{a,b}$ of Bukh and Conlon satisfies
+\[
+                  \ex(n,T_{a,b}^k)=\Theta_{a,b,k}(n^{2-a/b})
+\]
+for every sufficiently large fixed $k$.
+\end{corollary}
+\begin{proof}
+For $\rho>1$ the lower bound follows from \cite[Lemma~1.2]{BC}.
+Their forbidden family allows intersections off the roots, and
+the power here is one of its members. Larger powers contain the
+given one. At $\rho=1$ there is a single root, so the power is
+a tree and a matching gives the lower bound for $k\ge2$.
+The tree $T_{a,b}$ is balanced by \cite[Lemma~1.3]{BC}. Its
+$a$ interior vertices induce the original path throughout the
+recursion of \cite[Definition~1.5]{BC}.
+\end{proof}
+
+\subsection{The prescribed tree}
+
+Conlon et al.~\cite[Theorem~1.2]{CJJ} proved that some graph
+realises each rational exponent in $(1,2)$. They restated the
+question for the specified tree as \cite[Conjecture~4.1]{CJJ}.
+Corollary~\ref{cor:bc} gives a uniform choice from the original
+construction even when $a,b$ have a common divisor. The remaining
+question concerns trees in which the interior branches.
+Propositions~\ref{prop:two} and~\ref{prop:low} also treat some such
+trees. The general conjecture remains open.
+
+For example, take $a<b<2a-1$ and put $i=b-a$. On the path
+$1,\ldots,a$ attach one root leaf at $a$ and one at each
+$1+\lfloor ja/i\rfloor$ for $0\le j<i$. This is the original
+$T_{a,b}$. Figure~\ref{fig:choice} illustrates the extra freedom
+in Theorem~\ref{thm:main}.
+
+Several particular graphs in the theorem have a long history.
+When $T$ is a path with its endpoints as roots the powers are
+theta graphs~\cite{FS}. Jiang, Ma and Yepremyan
+\cite[arXiv version, Theorem~1.9 and Corollary~1.10]{JMY}
+obtained the exponent $7/5$ for high powers of a three-vertex
+path with one root leaf at each position. Liu and Dai
+\cite[Theorem~1.3 and Remark~6.4]{LD} proved the conjectured bound
+for arbitrary interiors under the condition that every non-root
+has at least two root neighbours. The author reduced two neighbours
+to one in \cite[Theorem~1]{Q}. For example the latter result
+covers $T_{a,b}$ for $b\ge 2a-1$. Our concern here is what
+happens when some interior vertices have no root neighbour.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.64cm,y=.5cm,thick, every node/.style={font=\footnotesize}]
+\foreach \y/\marks/\name in {3/{1,2,4,6,7,9,11,12,14,15}/{$T_{15,24}$},0/{1,2,4,5,7,9,11,12,14,15}/{another choice}}{
+  \draw (1,\y)--(15,\y);
+  \node[anchor=east] at (.45,\y+.5) {\name};
+  \foreach \i in {1,...,15} \fill (\i,\y) circle (2.1pt);
+  \foreach \i in \marks {
+    \draw (\i,\y)--(\i,\y+1.1);
+    \draw[fill=white] (\i,\y+1.1) circle (2.4pt);
+  }
+}
+\foreach \i in {3,5,6,8,10,13} \node[below] at (\i,-.1) {\i};
+\end{tikzpicture}
+\caption{The open circles are roots. Moving the root at position
+six to position five preserves balance. In the lower tree, three
+successive entries in the list of positions without roots,
+$6,8,10$, lie in the same class.}\label{fig:choice}
+\end{figure}
+
+\subsection{Why the missing roots matter}
+
+Call the interior vertices \emph{positions}. A position with
+a root neighbour is \emph{marked}. On a single path call an
+unmarked position a \emph{gap}. Think of sampling a copy of
+the tree by a random walk and recording just its root images,
+called \emph{labels}. Many copies with the same labels do not
+yet suffice. They might all pass through one further vertex.
+We follow Liu and Dai~\cite{LD} in asking which positions can
+be predicted from the labels. If the images on a stretch of
+the path are hard to predict, we can obtain many disjoint
+realisations of that stretch. To use them we have to attach
+the rest of the tree.
+
+A single gap illustrates both difficulties. Its two neighbours
+might be known and have many common neighbours. The gap then
+admits many choices, yet using its old image as a
+shared root for both branches would introduce an extra
+identification. The number of choices at the gap is a codegree
+in the host. We arrange for a second codegree to appear in
+the denominator of the probability of a particular walk.
+
+For this purpose take consecutive marked positions with images
+$b,x$ and let $g$ be the label at $x$. We sample the label at
+$b$ from the conditional distribution of $x$ given $b,g$.
+There are two gains. The two labels now form an edge, and the
+probability of any particular choice for the new label is
+inversely proportional, up to a constant, to the codegree of
+$b,g$. We can even require that this codegree dominate the
+cost at an earlier gap. The price is dependence across the
+edge $bx$. When this dependence obstructs an attachment, we
+count just the part of the path beyond the last obstruction.
+
+\paragraph{Outline.}
+\sect{sec:setup} gives the reductions and explains how to attach
+a branch. We treat density two separately in \sect{sec:two}.
+\sect{sec:windows} develops a fact about overlapping intervals
+of walks. At low density it lets us join paths directly
+(\sect{sec:low}). In the remaining range the gaps are isolated.
+We describe the local information needed at a gap in
+\sect{sec:isolated}. Near density $3/2$ this requires an auxiliary
+result on paths through prescribed neighbourhoods, proved in
+\sect{sec:layers} and applied in \sect{sec:source}. We then
+implement the change of labels in \sect{sec:change} and choose
+its locations according to the spacings of the gaps in
+Sections~\ref{sec:long} and~\ref{sec:short}.
+
+\input{setup}
+\input{two}
+\input{windows}
+\input{low}
+\input{isolated}
+\input{layers}
+\input{source}
+\input{change}
+\input{long}
+\input{short}
+
+\paragraph{Acknowledgement.}
+AI assisted with the research, writing and computational checks.
+
+\begin{thebibliography}{CJJ+}
+\bibitem[BC]{BC}
+B.~Bukh and D.~Conlon.
+Rational exponents in extremal graph theory.
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+\printdoi{10.4171/JEMS/798}. \mbox{\arxiv{1506.06406v2}}.
+
+\bibitem[CJJ+]{CJJ}
+D.~Conlon, O.~Janzer, T.~Jiang, J.~Kim, J.~Lee, H.~Liu, S.~Longbrake
+and L.~Yepremyan.
+A proof of the rational exponents conjecture.
+Preprint (2026). \mbox{\arxiv{2610.18713v1}}.
+
+\bibitem[FS]{FS}
+R.~J.~Faudree and M.~Simonovits.
+On a class of degenerate extremal graph problems.
+\emph{Combinatorica} \textbf{3} (1983), 83--93.
+\printdoi{10.1007/BF02579343}.
+
+\bibitem[JMY]{JMY}
+T.~Jiang, J.~Ma and L.~Yepremyan.
+On Tur\'an exponents of bipartite graphs.
+\emph{Combin. Probab. Comput.} \textbf{31} (2022), 333--344.
+\printdoi{10.1017/S0963548321000341}. \mbox{\arxiv{1806.02838v1}}.
+
+\bibitem[LD]{LD}
+C.~Liu and J.~Dai.
+A leaf condition for the Bukh--Conlon conjecture.
+Preprint (2026). \arxiv{2612.34985v1}.
+
+\bibitem[Q]{Q}
+B.~Quintero. One root neighbour suffices for powers of balanced trees.
+Preprint (2026). \printdoi{10.5281/zenodo.25655428}.
+
+\end{thebibliography}
+\end{document}

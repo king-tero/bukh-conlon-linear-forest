@@ -1,0 +1,216 @@
+\section{Recovering a neighbour of a gap}\label{sec:isolated}
+
+It remains to prove the prescribed bound for a path at density
+$3/2<\rho<2$. The new feature is that the numbers of common
+neighbours in the two classes may behave quite differently.
+Our first aim is to show that if the labels predict a gap, they
+also give information about the positions next to it.
+
+\subsection{The positions of the gaps}\label{sec:geometry}
+
+Let the path have $m$ positions. Each position has at most one
+root by \eqref{eq:balance}, and each tip is marked by balance
+at a singleton. Write $H-1$ for the number of gaps. Then
+\[
+                   Q=\frac{1}{2-\rho}=\frac mH>2.
+\]
+With no gaps use \cite[Theorem~1]{Q}. Write $z_1<\dots<z_{H-1}$
+for the gap positions, numbered from one.
+
+\begin{lemma}\label{lem:rounding}
+Balance is equivalent to either of the following conditions.
+\begin{align}
+ &j\le(h+1)Q\quad\text{on every interval of $j$ positions
+                       with $h$ gaps},\label{eq:sparsity}\\
+ &iQ\le z_i\le iQ+1 \quad(1\le i<H).\label{eq:round}
+\end{align}
+In particular the gaps are isolated. If there are $h$ gaps
+from $z_i$ to a position $r\ge z_i$, inclusive, then
+\begin{equation}\label{eq:right}
+                       r-z_i\le hQ.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An interval contributes $2j-1-h$ edges to \eqref{eq:balance},
+which gives \eqref{eq:sparsity}. Take the intervals on either
+side of $z_i$, excluding it, to obtain \eqref{eq:round}.
+Conversely, put $z_0=0$ and $z_H=m+1$. Enlarge an interval
+to the positions strictly between its two nearest exterior gaps
+and subtract the bounds in \eqref{eq:round}. Finally
+$r\le z_{i+h}-1$ gives \eqref{eq:right}.
+\end{proof}
+
+Whenever $iQ$ is integral the two choices are independent, as
+in Figure~\ref{fig:choice}. In particular the upper bound on a
+distance must allow equality in \eqref{eq:right}.
+
+\subsection{Large common neighbourhoods}
+
+Suppose the prescribed power is absent along a regularised
+sequence. Write
+\begin{equation}\label{eq:scales}
+     D=\frac{n}{d^2},\qquad W=\frac dD,\qquad
+                       \xi=\frac{D^{Q-1}}{d}.
+\end{equation}
+Since $1/\gamma=2+1/(Q-1)$, we have $\xi\to0$. Filling every
+gap with a new root leaf gives a balanced tree of density
+$2-1/m$, by \eqref{eq:balance}. The host also avoids its power
+with the same prescription. Hence by \cite[Theorem~1]{Q}, for
+\[
+                        \theta=\frac{m-1}{2m-1}<\frac12,
+\]
+each $w$-vertex subgraph has $O(w^{1+\theta})$ edges.
+Thus $D\to\infty$ and \mbox{$W=D^{Q-2}/\xi\to\infty$}.
+Keep the original scales and $\theta$ on all comparable prunings.
+
+We write $Z=\Op(b)$ when $Z/b$ is bounded in probability, and
+$Z=\op(b)$ when this ratio tends to zero in probability. All
+such tests refer to the unrestricted sampling law.
+
+\begin{lemma}\label{lem:squares}
+For $J=K_0d^\theta$ with sufficiently large fixed $K_0$, uniformly
+in the vertex $x$,
+\begin{equation}\label{eq:square}
+                 \sum_{z:\,h(x,z)>J}h(x,z)^2=O(d^2).
+\end{equation}
+If $C,F$ are independently chosen uniform neighbours of $x$,
+the expected number of $z\in N(C)\cap N(F)$ with $h(x,z)>J$
+is bounded. Three independent uniform neighbours of $x$ have
+a bounded expected number of common neighbours.
+\end{lemma}
+\begin{proof}
+Suppose $w$ vertices $z$ have $t\le h(x,z)<2t$. They send at
+least $tw$ edges to $N(x)$. For $w\ge d(x)$ sample $d(x)$
+of them and apply the subgraph bound, obtaining $t=O(d^\theta)$.
+For $t\ge J$ we thus have $w<d(x)$. Sample $w$ vertices of
+$N(x)$ instead to get
+\[
+             tw^2/d=O(w^{1+\theta}),\qquad
+                   w=O\big((d/t)^{1/(1-\theta)}\big).
+\]
+Since $1/(1-\theta)<2$, summing dyadic ranges through $O(d)$
+gives \eqref{eq:square}.
+
+Divide \eqref{eq:square} by $d(x)^2$ for the first expectation.
+For three neighbours this also bounds the high part. The other
+part is at most $J^2\sum_z h(x,z)/d(x)^3=O(d^{2\theta-1})$,
+since $\sum_z h(x,z)=O(d^2)$.
+\end{proof}
+
+\subsection{One condition for both density ranges}
+
+Name the host classes $A,B$ in either order. Consider an edge
+$xF$ with $x\in B$. A probability distribution on $N(F)$ can
+help us recover a neighbour of $C\in N(x)$ if much of its
+mass on $N(C)$ lies on a short list. We single out the opposite
+possibility.
+
+Call $xF$ a \emph{source} with parameters $c,\eta,L$ if some
+subprobability $w$ on $N(F)$ satisfies
+\begin{equation}\label{eq:source}
+          \sum_{z\in N(C)}\min\{w(z),1/(DL)\}\ge c/D
+\end{equation}
+for at least $\eta d$ vertices $C\in N(x)$. Such rows $C$ are
+\emph{admissible} for $F$ at $x$, relative to this witness.
+A positive family consists of $\Omega(nd)$ sources with common
+fixed $c,\eta>0$ and common $L\to\infty$.
+
+\begin{proposition}\label{prop:exclude}
+After passing to a comparable pruned subsequence we may assume
+that there is no positive family from either class, on any
+further comparable pruned subsequence.
+\end{proposition}
+
+\begin{proof}[Proof when $Q\ge3$]
+Here $D^2/d\le\xi\to0$, so $J/d=o(1/D)$. Fix $x$ and for
+every $F\in N(x)$ choose a witness $w_F$, using zero if the
+edge is not a source. Take $F,C$ independently uniform in
+$N(x)$. For $h(x,z)\le J$ the probability that $C\sim z$ is
+at most $J/d(x)$. Thus the expected contribution of these $z$
+to \eqref{eq:source} is $O(J/d)$ even for fixed $F$. For the
+remaining terms use Lemma~\ref{lem:squares}, averaging over
+both $C,F$. Their expected contribution is $O(1/(DL))$. The
+sum is $o(1/D)$, which excludes a positive family. This proof
+works unchanged on comparable prunings.
+\end{proof}
+
+For $2<Q<3$ we prove Proposition~\ref{prop:exclude} in
+Sections~\ref{sec:layers} and~\ref{sec:source}. We first derive
+its consequences, common to the two ranges.
+
+\begin{lemma}\label{lem:recover}
+In the absence of positive families on all subsequences, an
+ordinary stationary two-step walk has endpoint codegree $\op(W)$
+in either orientation.
+
+Consider a stationary walk on an interval of positions. At an
+internal gap with image $C$, write $X$ for a neighbouring marked
+image and $F$ for its label. Write $U$ for all labels on the
+$X$ side, including $F$, and $V$ for the labels on the other
+side. If $C$ is predicted from all labels on a positive event,
+then $X$ can also be predicted on a positive part of it along
+a subsequence.
+\end{lemma}
+
+The second assertion allows dependent labels within each side.
+We require that $U,X$ and $V$ with its adjacent position are
+independent across the two sides given $C$, that from either
+neighbour the step to $C$ is fresh given that position and its
+side's labels, and that $X,F$ form a stationary edge. The changes
+of labels in \sect{sec:change} will have these properties.
+
+\begin{proof}
+If a positive fraction of the two-step walks $F,x,C$ have
+$h(F,C)\ge c' W$ along a subsequence for fixed $c'>0$, a
+positive fraction of the edges $xF$ have a positive proportion
+of such rows. The uniform law on $N(F)$ gives a positive
+family. Indeed take $L\to\infty$ with $L=o(W)$, so no terms
+are truncated and the mass is $\Omega(W/d)=\Omega(1/D)$.
+
+For the second assertion suppose that no guess for $X$ succeeds
+on positive mass of the event. With $s_n(l)$ the largest
+success mass of an $l$-entry list from all labels, we have
+$s_n(l)\le l\,s_n(1)$. Choose $L\to\infty$ slowly enough that
+$s_n(L)\to0$. In the unrestricted law put
+$p_u(z)=\Pr(X=z\mid U=u)$. At a label tuple $u,v$ use the
+proposed value $c_0$ of $C$ to list the $L$ largest masses
+$p_u(z)$ on $N(c_0)$, or all of them if fewer. Discard outcomes
+on which this list succeeds.
+
+We claim that for small fixed $0<c<1$ there is positive mass of
+\begin{equation}\label{eq:post}
+           \sum_{z\in N(C)}\min\{p_U(z),1/(DL)\}\ge c/D.
+\end{equation}
+If the inequality fails with $C=c_0$, fewer than $L$ terms
+reach the cap. The remaining $p_u$ mass on $N(c_0)$ after the
+list deletion is below $c/D$. Before imposing any restrictions
+the joint probability of $U=u,X=z,C=c_0,V=v$ is
+\[
+   \Pr(U=u)\Pr(V=v)\, p_u(z)P(z,c_0)
+                        \frac{\Pr(C=c_0\mid V=v)}{\pi(c_0)}.
+\]
+Reading from the opposite neighbour gives
+$\Pr(C=c_0\mid V=v)=O(1/d)$ by freshness. The ratio is thus
+$O(n/d)$ and $P(z,c_0)=O(1/d)$. Summing over the remaining
+$z$ and all label pairs bounds the mass of failure on this
+part by $O(cn/(d^2D))=O(c)$. This proves the claim.
+
+Average first over the edge $X,F$ and then over the neighbour
+$C$ of $X$. For a positive fraction of edges $xf$,
+a positive fraction of the rows in $N(x)$ have conditional
+probability at least a fixed $\varepsilon>0$ of \eqref{eq:post}
+given $x,f$ and that row. For each such edge set
+\[
+                     w(z)=\E[p_U(z)\mid X=x,F=f].
+\]
+This is supported on $N(f)$. The same average applies even
+after the row is specified, by the fresh step to $C$. Concavity
+of the truncation in \eqref{eq:post} proves \eqref{eq:source}
+at all these rows with constant $\varepsilon c$. This is the
+forbidden positive family.
+\end{proof}
+
+The order of averaging here ensures that the same distribution
+works for many rows at one edge. The next two sections explain
+why that is useful. Readers interested only in $\rho\ge5/3$
+can proceed directly to \sect{sec:change}.

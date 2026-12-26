@@ -1,0 +1,323 @@
+\section{Long paths without labels}\label{sec:low}
+
+\begin{proposition}\label{prop:low}
+Let $R$ consist of all the leaves of $T$. Suppose $(T,R)$ is
+balanced with density $1<\rho\le3/2$ and each vertex of degree
+at least three has a root neighbour. Then the prescribed
+upper bound of Theorem~\ref{thm:main} holds.
+\end{proposition}
+
+We prove this for a tree of paths in which the ends of each
+path carry labels. Either a stretch of the walk has many
+alternatives between its endpoints, or knowing the endpoints
+gives information about the interior. In the first case we use
+the stretch to join two smaller trees. In the second we move in
+from the endpoints until we can use registration.
+
+\subsection{Recording the lengths}
+
+Put $D_0=1/(\rho-1)\ge2$. For a connected set of $s$ positions
+incident with $r$ roots, \eqref{eq:balance} says
+\begin{equation}\label{eq:lowdensity}
+                         s\ge D_0(r-1).
+\end{equation}
+There is equality on taking all the positions. Call each
+position adjacent to a root a \emph{base}. It has just one
+such root by \eqref{eq:lowdensity}. These bases include the
+tips of the interior tree as well as all its branch vertices.
+Set aside the direct root of every base and suppress all
+non-base positions, which have degree two. We call the tree
+on the bases the seed, and label each edge by its original
+length $\ell$. Then
+\begin{equation}\label{eq:length}
+                         D_0-1\le\ell\le D_0+1.
+\end{equation}
+The lower bound follows from \eqref{eq:lowdensity} on the
+path including both bases. The $\ell-1$ intermediate positions,
+when present, meet just $\ell$ edges, proving the upper bound.
+
+Induct on the number of edges in a connected subtree of the seed.
+Retain the edge lengths, all corresponding positions and the
+direct root of each retained base. Keep the original comparison
+density $\rho$ and prove the assertion for all fixed powers and
+both prescriptions. A single base gives a star. Otherwise assume
+a regularised counterexample to this induction and write $L$ for
+the largest retained length. Both sides of any retained seed edge
+are available for registration on all comparable pruned subsequences.
+
+Use the cutoff of \sect{sec:windows} for all lengths through
+$L+2$ in the ordinary walk. We call two distinct vertices
+\emph{rich at length $j$} if they admit a growing number of
+internally disjoint simple $j$-edge paths. Positive mass of
+$R_j$ gives positive walk mass of rich pairs. Indeed, on $R_j$
+a guess from the endpoints hits a given internal image with
+probability at most $\tau$ in absolute mass. Remove the $o(1)$
+loss of nonsimple paths and apply Lemma~\ref{lem:rich}.
+
+\subsection{Using many two-step paths}
+
+We first exclude positive mass of $R_2$ in either orientation.
+Otherwise, averaging over the middle vertex gives a neighbourhood
+$X$ of size comparable to $d$ containing $\Omega(d^2)$ ordered
+rich pairs at length two. Say $X$ lies in class $A$. Call these
+pairs rich for this subsection. A linear-sized subset of $X$ has
+rich degree at least $\eta d$ in $X$ for some fixed $\eta>0$.
+Denote the other class by $B$.
+
+\begin{lemma}\label{lem:forest}
+Let $Y\subseteq X$ have size $\Omega(d)$, with every $y\in Y$
+rich to each of a fixed number of distinct labels $f_i$ in
+$X\setminus Y$. In a fixed bipartite forest assign one of the
+labels to each $B$ vertex, allowing repetition. There is a random
+placement taking $A$ vertices to rows in $Y$ and each $B$ vertex
+with label $f_i$ to a neighbour of $f_i$, respecting all edges.
+It is injective and avoids any fixed bounded list outside $o(1)$
+loss. For each fixed $\delta>0$ and every $Y'\subseteq Y$ of
+relative size at least $\delta$, the same placement puts all
+its rows in $Y'$ with probability bounded below uniformly in $Y'$.
+\end{lemma}
+
+\begin{proof}
+For each $i$ and $y$ keep $M$ neighbours of $y$ in $N(f_i)$,
+where $M\to\infty$ is common to all pairs. Use the uniform edge
+law of each resulting graph. All row marginals are uniform and
+at a $B$ vertex every incident edge has its layer's column
+marginal $\mu_i$. Glue along the forest. At an isolated vertex
+take its own marginal. A forward step has maximum atom $1/M$.
+Averaged over $\mu_i$, the largest reverse atom is at most
+\[
+                 |N(f_i)|/(M|Y|)=o(1),
+\]
+by summing the largest joint edge atom at each column. This
+also bounds the losses from collisions in successive exposure.
+The column marginal itself has maximum atom at most $1/M$.
+
+Condition each edge law to have row in $Y'$. The resulting
+marginals are still consistent. Use the restricted uniform law
+at an isolated row and keep the original $\mu_i$ at an isolated
+$B$ vertex. By \eqref{eq:KL} the divergence of this second walk
+from the first is at most the number of edges plus isolated rows,
+times $\log(1/\delta)$. This proves the subset assertion.
+\end{proof}
+
+We split the target into two forests to which this lemma applies.
+Contract in the seed all edges of length one and all length-two
+edges with both ends in $B$. Two-colour the resulting tree.
+On each uncontracted edge reserve two steps for a final join.
+Distribute the remaining $\ell-2$ steps as arms at the two
+ends, with both arm tips in $A$, allowing arms of length zero.
+The least total length is the number of ends in $B$. The
+contractions ensure there is room, and the parity agrees.
+
+Expand the contracted edges, keeping the arms. Take the power
+and set aside the direct roots at $B$ bases. Give all $k$ copies
+of such a base the same label for its direct root, distinct
+between bases. What remains in each colour is a forest. In fact
+a contracted component with $m$ bases and $a$ unit edges has
+$2m-1-a$ positions and is incident with $m$ roots. Hence
+\[
+                  2m-1-a\ge 2(m-1),\qquad a\le1.
+\]
+In a nontrivial component each $A$ base needs an incident unit
+edge, which has just one end in $A$. At most one direct root
+therefore remains after setting the others aside. Thus the copies
+are disjoint or meet in a single vertex. An isolated base gives
+the same conclusion, and arms only add pendant paths. Give any
+remaining unlabelled $B$ vertices auxiliary labels.
+
+Choose the first forest's labels in $X$ with a common set $Y$
+of $\Omega(d)$ rich neighbours of rich degree at least $\eta d$.
+To see this, choose a fixed number of distinct labels uniformly
+from $X$. Each high-degree row has probability bounded below
+of being rich to every label. Remove the chosen labels from $Y$.
+Add isolated reserve rows to the first forest, one for each label
+of the second forest.
+
+For $\Omega(d)$ vertices $z\in X$ a fixed positive fraction of
+$Y$ is rich to $z$, by counting incidences. Apply
+Lemma~\ref{lem:forest} with this fraction and sum over $z$.
+There is an injective first placement whose rows and reserves
+have $\Omega(d)$ common rich neighbours. Remove all used vertices,
+including labels and reserves, from this common set. On the
+remaining rows apply the lemma to the second forest with the
+reserves as labels, avoiding all earlier data. The genuine labels
+restore the direct roots set aside. Complete the two-step joins
+greedily, since the two tips form a rich pair and only boundedly
+many vertices are forbidden. With just one colour omit the second
+stage. This gives the forbidden power and excludes $R_2$ on
+positive mass.
+
+\subsection{Joining the sides of a seed edge}
+
+Consider a connection of length $\ell$ between bases. There
+are normally $b=2$ base endpoints. On a pendant seed edge we
+have another option. Extend the connection to include the direct
+root of the pendant base, counting that base as an internal vertex
+and its root as a terminal. Now $b=1$ and $\ell$ denotes the
+increased length. The target is unchanged. Only the remaining
+base side needs registration.
+
+\begin{lemma}\label{lem:join}
+Suppose rich pairs at length $j\ge3$ have positive walk mass and
+\begin{equation}\label{eq:join}
+                  j\le\ell,\qquad h=2j-\ell-b\ge1.
+\end{equation}
+If $j=\ell$ is even, assume the rich pairs are in the class of
+the connection endpoints. Then the prescribed power occurs.
+\end{lemma}
+
+\begin{proof}
+Split $\ell-j$ steps into arms at the endpoints so that their
+tips have the classes of a rich pair. For odd $j$ reversal
+permits either direction. For even $j$ with a spare step we can
+choose either parity at one end, and the other follows.
+
+We want to use the same roots for many joins. Sample a stationary
+$h$-step walk between two centres. At a terminal take the centre
+itself. At a base let the centre be its direct root and draw one
+neighbour as the image of that base. Append the prescribed arms
+independently from these base images or terminals. Read from tip
+to tip this is a stationary walk of length
+\[
+                       h+b+(\ell-j)=j.
+\]
+The tips therefore form a rich pair with positive probability.
+The centres are distinct outside $o(1)$ loss since $h\ge1$.
+
+For each base side of the connection build the register from
+Lemma~\ref{lem:register} using its direct root as reference.
+The centre-to-base edges are stationary. Given the central walk
+and the groups reached, the member indices are independent uniform
+choices and the arms are fresh given the members. With cap
+$\varepsilon d$ and group size $l$, the same estimates as in
+that lemma give total loss $O(\varepsilon)+O(1/l)+o(1)$ for
+collisions of roots or member interiors, including collisions
+with a terminal centre. Extra arm steps cost $O(1/d)$ in
+collisions.
+
+For small $\varepsilon$ and then large $l$, some central walk
+and groups retain positive conditional mass of clean members
+and arms with rich tips, bounded below independently of large
+fixed $l$. Choose $k$ such tuples successively. Avoiding used
+interiors costs $O(1/l)+O(1/d)$ per choice. Join the tips by
+fresh $j$-paths using richness. The central walk served only
+to sample the centres. The retained bases, arms and joins now
+give the required copies.
+\end{proof}
+
+\subsection{A single walk for all lengths}
+
+On a sufficiently long walk take a single positive-probability
+profile covering $R_j$ for $2\le j\le L+2$. We shall place the
+seed paths on an interval of length at most the sum of the
+retained lengths plus two. Allow $2L+6$ further steps at both
+ends, and enough steps to evaluate all the tests. If a length
+$j\ge3$ is diffuse in a given class, so is $j+2$ from that
+class whenever $j+2\le L+2$. Indeed two translates at distance
+two overlap in an edge, and Lemma~\ref{lem:overlap} loses
+only $o(1)$ on the original walk. The padding permits all these
+extensions inside the same profile.
+
+\begin{lemma}\label{lem:remaining}
+No length $2\le j<L$ is diffuse in this profile. For $L\ge2$
+the length $L$ is nondiffuse from the starting class of any
+oriented edge of maximum length.
+\end{lemma}
+
+\begin{proof}
+Length two has already been excluded, even if $L=1$. For
+$L\ge3$ use Lemma~\ref{lem:join} at $j=L$ on a maximum edge.
+For $3\le j<L$ take any pendant edge of length $s$. By
+\eqref{eq:length}, $s\ge L-2$. Include the pendant root,
+giving $\ell=s+1\ge j$ and $b=1$.
+
+If an odd $j$ is diffuse, extend to the largest odd
+$j'\le\ell$. Now $2j'-\ell-1\ge j'-2\ge1$ and either orientation
+is available. If $j$ is even and $j<\ell$, extend to the largest
+even $j'<\ell$. There are one or two spare steps and
+$2j'-\ell-1\ge j'-3\ge1$. In either case Lemma~\ref{lem:join}
+gives a contradiction. Finally, $j=\ell$ even forces $j=L-1$.
+Use the original maximum edge, with one spare step and
+$2j-L-2=j-3\ge1$.
+\end{proof}
+
+To transfer the profile to a tree walk, two-colour the seed
+left and right, independently of the prescribed classes. Assign
+integer coordinates $s_v$ to the bases so that
+$s_v-s_u=\ell_{uv}$ on each left-to-right edge. This is possible
+on a tree. Shift all coordinates to get the required parity.
+Give the direct root of a left base coordinate $s_u-1$ and that
+of a right base coordinate $s_v+1$. Each path with its two
+direct roots is an interval of the padded walk.
+
+Condition the walk on the profile, of probability at least
+$c>0$. Use its marginal on each such interval as an edge law
+of the seed, with a base and its direct root as one vertex state.
+The laws agree on shared states. Glue them as in \eqref{eq:KL}.
+Coincident coordinates on unrelated branches specify only
+marginals. Without the conditioning the same construction gives
+the ordinary tree walk, by conditional independence of the branches.
+Each conditioned edge law is dominated by $1/c$ times its original
+law. The divergence is at most the number of retained seed edges
+times $\log(1/c)$. Thus all the required interval tests hold
+simultaneously with positive probability in the ordinary tree walk.
+
+\subsection{A one-step shift of the reference}
+
+On this event take maximal joint predictions from all labels,
+retaining injectivity. The positions cannot all be predicted.
+With $s$ positions and $r$ roots, the mass of all predicted
+assignments is at most
+\begin{equation}\label{eq:fullordinary}
+              O\big(n^{r-1}/d^{s-1+r}\big)=o(1)
+\end{equation}
+by counting label tuples, since $s-1+r\le\rho s$ and
+$d/n^{1-1/\rho}\to\infty$.
+
+An interval of length at least two in one of the decorated
+paths with known endpoints and only free internal positions
+must be diffuse. Otherwise \eqref{eq:sep} puts some free position
+in a bounded list on positive mass. Each component $U$ of the
+free positions thus contains a base. Indeed, a component contained
+strictly inside a single seed path would have known endpoints
+and length at most $L$, in the correct class at equality.
+
+Suppose an exit leads to a predicted non-base $y$. Follow the
+edge path inwards to the first free base $v$. With $t$ free
+non-bases strictly between $v$ and $y$, the interval from the
+direct root of $v$ to $y$ has length $t+2$, at most the edge
+length. By Lemma~\ref{lem:remaining} this is possible only when
+$t=L-2$ on an even edge of length $L\ge4$, with the interval
+in the opposite class. Hence $y$ is one step from the other
+base $z$. The edge ends
+\[
+                      \dots,u',u,y,z
+\]
+with $u',u$ free non-bases. At an ordinary exit to a predicted
+base, the adjacent free vertex is also a non-base. Otherwise
+its root and the predicted base would bound a diffuse two-step
+interval.
+
+Use the rich record of $U$ given by Lemma~\ref{lem:rich}. At an
+ordinary exit register the complementary seed side at its boundary
+base, with the adjacent free image as reference. At the exceptional
+exit above the complementary seed side begins at $z$ and omits
+the stub $zy$. Use the old $u'$ as the direct root of $z$ and
+leave $u$ unfixed. This has the right parity, since $u$ and $z$
+are in the same class. Register the edge from $u'$ to $u$, so
+that a member places $z$ at the sampled $u$. Then take one new
+step from this image for $y$. This reproduces the two steps
+from $u'$ to $y$.
+
+Distinct references lie on different seed edges and avoid the
+inner labels. Fix the walk on $U$ and its labels except for the
+unfixed final vertices $u$ just described. These are unlabelled
+tips of $U$, so the retained part is connected. In the unrestricted
+law the indicated draws are independent given the retained data.
+As in Lemma~\ref{lem:register}, averaging fixes the data and groups
+with positive mass of clean tuples giving rich records. Choose $k$
+tuples successively. Each used vertex costs $O(1/l)$ through the
+member interiors and $O(1/d)$ through the fresh steps from $u$
+to $y$, before the richness test. The rich records supply
+new realisations of all of $U$, including the unfixed tips. This
+contradicts avoidance and proves Proposition~\ref{prop:low}.

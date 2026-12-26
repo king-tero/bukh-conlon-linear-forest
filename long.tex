@@ -1,0 +1,167 @@
+\section{Choosing pairs when \texorpdfstring{$Q\ge3$}{Q is at least three}}\label{sec:long}
+
+Use the terminal block $r-2,r-1,r$ of Lemma~\ref{lem:cap},
+with its pair ending at $r-1$. By Lemma~\ref{lem:repair} this
+pair cannot give a bad cut. There is no reversed tip.
+
+\subsection{The usual choice}
+
+First suppose $Q>3$. Successive gaps are at distance at least
+three by \eqref{eq:round}. Group each $A$ gap with the next
+gap if the distance is three, and leave other gaps as singletons.
+These groups do not overlap. For the group beginning at $z$ take
+the forward pair $(x-1,x)$ where
+\begin{equation}\label{eq:pairplace}
+            x=\begin{cases}
+                     z-1&\text{if }z\in A,\\
+                     z-2&\text{if }z\in B .
+               \end{cases}
+\end{equation}
+Here $z\in A$ refers to the class of the gap at $z$.
+Before a group starting in $B$ a gap at $z-3$ would already
+have been grouped with $z$. Thus the selected pairs are marked,
+disjoint and in order, and each precedes its group. At the ends,
+the three consecutive marks keep the pairs inside the interval
+and the terminal block separate.
+
+Start the comparisons of Lemma~\ref{lem:order} at $l$.
+Each group contains at most one $B$ gap. Match it to the next
+pair on the right, using the terminal pair for the final group.
+Formula~\eqref{eq:full} tends to zero by \eqref{eq:sparsity}.
+In \eqref{eq:bad} the number $t$ of later pairs is precisely
+the number of groups from the current one through the last.
+By \eqref{eq:right},
+\begin{equation}\label{eq:coarse}
+            E=r-x-Qh\le
+               \begin{cases}
+                   1 &\text{for an $A$ start},\\
+                   2 &\text{for a $B$ start}.
+               \end{cases}
+\end{equation}
+The same matches work in every such suffix and $h\ge1$.
+Hence $E\le t$ suffices. The only possible exception is a
+last singleton $B$ gap $z$ with $r-z+1>Q$.
+
+\subsection{A long final spacing in the nonintegral case}
+
+In the exceptional case put $P=r-z+1$, an even integer, and
+$\varepsilon=P-Q$. Suppose first that $Q$ is not integral.
+By \eqref{eq:right} we have $0<\varepsilon<1$. For the last
+singleton $E=1+\varepsilon$ and $t=1$. If an ordinary
+$B$-centred codegree reaches $cD^\varepsilon$ on positive mass
+along a subsequence for some $c>0$, take this as $L_0$.
+The current denominator in \eqref{eq:bad} is unused in the
+suffix matching. It absorbs $D^\varepsilon$, giving the result.
+
+Otherwise every $C_i$ is at most $D^\varepsilon$ outside
+vanishing loss. Keep a slowly diverging $L_0$. Let $q$ count
+the final run of $B$ gaps in the gap list. By \eqref{eq:round}
+the distances between consecutive gaps are $P-1$ or $P$.
+Within the run they are $P$, and the distance from the preceding
+$A$ gap, if present, is $P-1$. The first gap of the run is
+$qP-1$ steps from $r$, giving
+\begin{equation}\label{eq:runbudget}
+                            q\varepsilon\le1
+\end{equation}
+by \eqref{eq:right}.
+
+If all gaps belong to the run, use just the terminal pair.
+It matches one gap, the other $q-1$ cost at most
+$D^{(q-1)\varepsilon}$, and $D^{-1}$ in \eqref{eq:full} covers
+this by \eqref{eq:runbudget}. There is no bad cut to test.
+
+Otherwise merge the run with its preceding $A$ gap, keeping
+only the pair of \eqref{eq:pairplace} at that $A$ gap and the
+terminal pair in this part of the path. Leave earlier groups
+unchanged. Match one final gap to the terminal pair and the
+earlier $B$ gaps outside this run to the next pairs as before.
+Again the unmatched cost in \eqref{eq:full} is at most
+$D^{(q-1)\varepsilon}$. In \eqref{eq:bad} we need
+$E+(q-1)\varepsilon\le t$.
+
+At the merged group the distance of its first gap from $r$
+is $(q+1)P-2$, so $E=(q+1)\varepsilon-1$.
+The desired inequality is $2q\varepsilon-1\le1$. At the
+immediately preceding group starting in $B$, if present, the
+distance is $(q+2)P-3$, and we need
+$(2q+1)\varepsilon-1\le2$. Both follow from \eqref{eq:runbudget}.
+For a preceding group starting in $A$ use $E\le1$ and $t=2$.
+Further left $E\le2$ and $t\ge3$. This completes the
+nonintegral case.
+
+\subsection{An odd integer at the last gap}
+
+When $Q\ge4$ is integral, write $z_i=iQ+\eta_i$ with
+$\eta_i\in\{0,1\}$. In the exceptional case $r-z=Q$ by
+\eqref{eq:right}. This requires odd $Q\ge5$, and the bit
+$\eta_i$ of $z$ is zero since $r\le z_{i+1}-1$, including
+the convention $z_H=m+1$.
+
+If there is no earlier gap, use just the terminal pair. It
+matches $z$ and there is no bad cut. Otherwise delete the
+pair for $z$ and merge $z$ into the preceding group. This was
+a singleton $w$ since distances are at least four. If $w\in A$,
+then $z-w=Q$ by parity. If $w\in B$, then $z-w=Q-1$ by parity
+and the last bit zero. Thus \eqref{eq:pairplace} gives
+$r-x-2Q=1$ at the merged group. For earlier groups $t\ge2$.
+
+Start comparisons at $z-1$. For each group use its own
+denominator for its $B$ gap to the left of the start, if any.
+Use the terminal denominator for $z$. All these matches work
+simultaneously in every suffix, since \eqref{eq:bad} retains
+the denominator of the current pair. Thus $E\le t$ suffices
+again, and \eqref{eq:full} follows as before.
+
+\subsection{The boundary \texorpdfstring{$Q=3$}{Q = 3}}
+
+Here gaps can be just two steps apart. All estimates up to
+\eqref{eq:bad} require only isolation, and we have the three
+terminal marks needed for the short repair. There are at most
+three successive marks by \eqref{eq:sparsity}. Thus the first
+and last gaps are in $B$, each three steps in from its tip.
+Writing $z_i=3i+\eta_i$, their bits are one and zero,
+respectively. Indeed $l\ge z_{i-1}+1$ for the first and
+$r\le z_{i+1}-1$ for the last, including both boundary
+conventions. In particular $r=3(i_{\mathrm{last}}+1)$.
+
+First group together successive gaps at distance two. Such pairs
+are disjoint, as each uses a drop from bit one to bit zero.
+Leave other gaps as singletons. Each group so far has only one
+class. Now merge an $A$ group with the following $B$ group
+whenever their boundary gaps are at distance three. A resulting
+group contains at most two $B$ gaps. Apply \eqref{eq:pairplace}
+at its first gap. Before an $A$ start the first grouping rules
+out distance two. Before a $B$ start the two groupings rule out
+both two and three. This proves that the pairs are marked,
+disjoint and in order.
+
+Start comparisons just before the last $B$ gap. In every group
+use the group's own denominator for one $B$ gap to the left of
+the start, if present. Use the terminal denominator for the last
+gap. Exactly one gap is unmatched in each group containing two
+$B$ gaps other than the final group. This also holds in each
+suffix by the current denominator in \eqref{eq:bad}.
+
+If $t$ groups remain including the current one, there are $t$
+later pairs including the terminal pair. With $\eta$ the first
+bit in the current group,
+\[
+             E=\begin{cases}
+                    1-\eta&\text{for an $A$ start},\\
+                    2-\eta&\text{for a $B$ start}.
+                \end{cases}
+\]
+If the group contains two $B$ gaps, then $\eta=1$. A two-step
+pair starts at bit one and a three-step join preserves the bit.
+Thus $E\le1$ and there are at most $t-1$ unmatched gaps.
+If it contains at most one and $t\ge2$, the first and last of
+these $t$ groups contribute no unmatched gap, so $E\le2$ suffices.
+If $t=1$ all gaps are matched. The last group cannot start with
+a singleton $B$ gap of bit zero. If there is a preceding gap,
+its distance is two or three and grouping was required. Otherwise
+it is the first gap, of bit one. Hence $E\le1$ in this case too.
+
+Each unmatched gap costs $O(D)$, so the power of $D$ in
+\eqref{eq:bad} after matching is nonpositive and $h\ge1$.
+In \eqref{eq:full} there are fewer unmatched gaps than groups.
+Both bounds tend to zero, completing the case $Q\ge3$.

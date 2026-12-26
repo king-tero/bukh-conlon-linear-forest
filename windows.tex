@@ -1,0 +1,145 @@
+\section{Overlapping intervals of a walk}\label{sec:windows}
+
+We shall use the same walk argument twice. At low density it
+applies to the host itself. Closer to density two we shall walk
+in several neighbourhoods, keeping track of the neighbourhood
+chosen at each step. We first give three facts about finite
+probability spaces.
+
+\subsection{Gluing edge laws}
+
+On a tree assign a joint law to the ends of each edge, with
+consistent marginals at common vertices. Sample from any vertex,
+following the conditional edge laws outwards. We allow an edge
+to carry extra data, sampled jointly with the new endpoint.
+Write $\mu$ for the resulting law. If $\mu'$ is obtained in
+the same way with absolutely continuous edge laws, then on
+a nontrivial tree
+\begin{equation}\label{eq:KL}
+ \KL(\mu'\Vert\mu)=
+ \sum_{e}\KL(\mu'_e\Vert\mu_e)-
+ \sum_{v}(\deg(v)-1)\KL(\mu'_v\Vert\mu_v).
+\end{equation}
+Here $\KL(\alpha\Vert\beta)=\sum_x\alpha(x)\log(\alpha(x)/\beta(x))$
+is relative entropy, omitting zero terms. Indeed the joint
+density is the product of the edge densities divided by the
+product of the vertex densities with powers $\deg(v)-1$.
+Take logarithms and average. On a forest use independent copies
+of this construction and add a vertex term for each isolated
+vertex.
+
+If $\mu'$ is supported on an event $E$, then
+$\mu(E)\ge\exp(-\KL(\mu'\Vert\mu))$ by comparison with the
+conditional law on $E$. More generally
+\begin{equation}\label{eq:transfer}
+ \mu'(E)\log(1/\mu(E))\le \KL(\mu'\Vert\mu)+\log 2,
+\end{equation}
+by grouping the terms on $E$ and its complement. In particular
+a uniformly bounded divergence transfers vanishing losses from
+$\mu$ to $\mu'$.
+
+\subsection{Repeating a finite pattern}
+
+A stationary bipartite walk is specified by a joint edge law
+between two classes. Start with the marginal on either class
+and alternate the two conditional laws. A window of length $u$
+is a directed subwalk of $u$ edges. The colour assigned to it
+may depend on its complete ordered list of states.
+
+\begin{lemma}\label{lem:periodic}
+Colour all windows of length $u\ge0$ with $r$ colours. For any
+$H\ge2$ there is a pair of colours, one per starting class, such
+that from either initial class the first $H$ consecutive windows
+take their prescribed colours with probability at least
+$c(u,r,H)>0$. The bound is independent of the chain and the
+colouring.
+\end{lemma}
+
+\begin{proof}
+For $u=0$ take a colour pair of edge mass at least $r^{-2}$.
+On each edge of a path of length $H-1$ condition the edge law on
+this pair. The resulting laws have consistent marginals. Applying
+\eqref{eq:KL} gives $c(0,r,H)=r^{-2(H-1)}$ as a valid bound.
+
+For $u\ge1$ call a window of length $u-1$ a context. For a
+possible pair $a$ let $p_j^a(w)$ be the probability that the
+next $j$ steps from context $w$ complete windows of the prescribed
+colours. Thus $p_0^a=1$, and for the shifted context $w'$,
+\[
+ p_j^a(w)=
+ \E\big[\ind_{\{\text{next window has its prescribed colour}\}}
+                  p_{j-1}^a(w')\mid w\big].
+\]
+Set $R=2^{Hr^2}$ and $b=c(u-1,R,3)/r^2$. Colour a context by
+the list of truth values of $p_j^a(w)\ge b^j$ over all pairs
+$a$ and $1\le j\le H$. There are at most $R$ profiles.
+
+By induction three successive contexts have fixed profiles
+$U,V,U$ with probability at least $c(u-1,R,3)$ from the first
+class. Fix also the colours of the two intervening windows,
+retaining probability at least $b$. These colours specify one
+pair $a$. By stationarity there is a transition of unconditional
+mass at least $b$ in each direction between the two profiles
+with the required colour.
+
+For this pair the tests at level $j$ hold throughout both
+profiles, by induction on $j$. Indeed the integral of $p_j^a$
+on either starting profile is at least $b\cdot b^{j-1}$ by the
+transition just found and the level $j-1$ test at its end.
+The truth value is constant on the starting profile. At $j=H$
+the same integral gives probability at least $b^H$ from either
+class, so take $c(u,r,H)=b^H$.
+\end{proof}
+
+\subsection{Diffuse intervals}
+
+The states may carry additional colours. On a window of length
+$j\ge2$, condition on its two endpoint states and on the word
+of state colours in that window. In an uncoloured walk we
+condition only on the ends. For each internal index evaluate
+the conditional probability of its \emph{actual} sampled state.
+Let $Z_j$ be the largest of these probabilities. Call the window
+\emph{diffuse} on $R_j=\{Z_j\le\tau\}$.
+
+On a sequence of walks we choose $\tau\to0$ slowly, on a
+subsequence, so that for all the finitely many lengths and
+initial classes under consideration,
+\begin{equation}\label{eq:sep}
+          \lim_{\eta\downarrow0}\limsup_n
+                     \Pr(\tau<Z_j\le\eta)=0.
+\end{equation}
+Take convergent distribution functions at every reciprocal
+positive integer. For the $n$th walk use $\tau=1/i$ with
+$i\to\infty$ so slowly that the probabilities up to index $i$
+differ from their limits by at most $1/i$. This gives
+\eqref{eq:sep} by monotonicity of the limits. In particular, on
+a nondiffuse window we can guess some internal state from a
+bounded list, outside arbitrarily small loss. Use all atoms of
+mass at least a sufficiently small fixed $\eta$ at each index.
+
+\begin{lemma}\label{lem:overlap}
+Two diffuse windows overlapping in at least one edge have
+diffuse union outside $o(1)$ loss, provided the union length is
+among those in \eqref{eq:sep}.
+\end{lemma}
+
+\begin{proof}
+Every internal index of the union lies inside at least one of
+the windows. Condition on the exterior of that window, its
+endpoints and its colour word. The conditional distribution
+inside is unchanged by the exterior, by the Markov property.
+The list of states at this index with atom greater than $\eta$
+given the endpoints and word of the union is now fixed. Its
+size is at most $1/\eta$. Hitting it on the diffusion event of
+the smaller window costs at most $\tau/\eta$. Sum over the
+indices and use \eqref{eq:sep} for the union.
+\end{proof}
+
+In particular, on a sufficiently long walk we can make all
+these tests depend only on the window length and starting class
+with positive probability. Colour a window of maximum length
+by its list of prefix tests and apply Lemma~\ref{lem:periodic},
+allowing enough extra steps at the end. We call the resulting
+list of truth values a \emph{profile}. The tests continue to use
+the original conditional probabilities after we restrict to
+a profile.

@@ -1,0 +1,450 @@
+\section{Changing two neighbouring labels}\label{sec:change}
+
+We resume the proof for $3/2<\rho<2$, after the pruning in
+Proposition~\ref{prop:exclude}. We first localise the difficulty
+to gaps of just one class. We then change the distribution
+of the labels, deriving two estimates that leave only the
+choice of where to make the changes.
+
+\subsection{A shortest missing interval}
+
+Call a class \emph{tight} if the codegree of the ends of an
+ordinary two-step walk with middle vertex in that class is
+$\Op(1)$. This property persists on comparable pruned subsequences.
+Indeed the walk probabilities on a fixed path are dominated by
+constant multiples of the original ones and codegrees can only
+decrease. Pass to a comparable pruned subsequence maximising the
+number of tight classes.
+
+Among intervals of the original path with their marks, take a
+shortest one some fixed power of which is absent with the given
+prescription on a comparable pruned subsequence. Take the minimum
+over all fixed powers and all such subsequences, and restrict to
+one giving this minimum. We continue to use $\rho$ for the
+original density, $k$ for the missing power and $[l,r]$ for this
+interval. All its proper intervals occur in every fixed power
+eventually on every further comparable pruning, since prunings
+compose. The original upper bound \eqref{eq:sparsity} on interval
+lengths still holds.
+
+\begin{lemma}\label{lem:shortest}
+Exactly one class, say $A$, is tight. Both tips of $[l,r]$
+are in $A$ and are marked, as are their inward neighbours.
+There is a gap in the other class $B$. In an ordinary walk on
+this interval, maximal joint prediction from all labels on any
+positive event predicts every position except possibly $B$ gaps.
+\end{lemma}
+\begin{proof}
+A single position is immediate. An unmarked tip could be
+removed and restored by minimum degree. A fully marked
+interval is excluded by \cite[Theorem~1]{Q}, since its own
+density is at most $\rho$ and it is balanced. Thus there is a gap.
+
+If a tip is followed by a gap, the third position is marked.
+Take the three steps from the tip's root to this third position.
+Given the two ends, no guess for either internal image can
+succeed on positive mass. Indeed, outside vanishing loss its
+value leaves $o(W)$ choices for the other, by Lemma~\ref{lem:recover}
+applied to the two subwalks of length two, with a sufficiently
+slow cutoff. The mass is thus at most
+$O(n^2\,o(W)/(nd^3))=o(1)$. Lemma~\ref{lem:rich} gives a rich
+record for the tip and the gap. Register at the third position
+using Lemma~\ref{lem:register}, a contradiction.
+
+If a tip followed by a mark is in a class that is not tight,
+a two-step walk through it has codegree above a diverging
+threshold on positive mass along a subsequence. This gives a
+rich record for the tip alone. Registration again contradicts
+avoidance. Hence both tips are in tight classes.
+
+On a positive event take maximal joint predictions from the
+labels, retaining injectivity. Full prediction is impossible by
+\eqref{eq:fullordinary} and \eqref{eq:sparsity}. A free component
+cannot have a predicted gap at its boundary, by isolation and
+Lemma~\ref{lem:recover}. An internal free singleton with a mark
+has two known neighbours and its label. By the three-neighbour
+bound of Lemma~\ref{lem:squares} it would be in a bounded list
+on positive mass. A singleton gap in a tight class is ruled out
+in the same way. Every remaining free component except a singleton
+gap registers by Lemmas~\ref{lem:rich} and~\ref{lem:register},
+since its exits have distinct tails and marked heads. Therefore
+a gap in a class that is not tight must exist, and the conclusion
+follows.
+\end{proof}
+
+\subsection{Bounds from an end of the path}
+
+Write $C_i=h(i-1,i+1)$ for the codegree of the two neighbouring
+images of a $B$ gap at $i$. The following estimates apply to
+every ordinary $B$-centred wedge, in particular to all $C_i$.
+
+\begin{lemma}\label{lem:cap}
+An ordinary $B$-centred wedge has endpoint codegree $\Op(D)$.
+If $Q\ge3$, at least three consecutive marks occur at each end
+of $[l,r]$. If $2<Q=2+a<3$, the first and last runs of gaps
+have length $p=\lceil1/a\rceil-1$, and the stronger codegree
+bound $\Op(D/W^p)$ holds.
+\end{lemma}
+
+\begin{proof}
+Consider a marked $B$ position $x$ with preceding position $b$
+and ordinary label $g$. The predecessor $b$ can be a gap.
+Given the prefix through $b$ with its labels, and given $g$,
+the image of $x$ has law
+\begin{equation}\label{eq:q}
+ q_{b,g}(z)=\frac{\ind_{\{z\in N(b)\cap N(g)\}}/d(z)}
+                 {\sum_{w\in N(b)\cap N(g)}1/d(w)}.
+\end{equation}
+Its atoms are $O(1/M_x)$ for $M_x=h(b,g)$. Suppose in the
+$s$ positions after $x$ there are $h$ gaps, all in $A$.
+All positions from $x$ onwards are predicted on a positive
+part of any positive event, by Lemma~\ref{lem:shortest}.
+There are at most $n^{s-h}$ remaining label tuples. For each
+tuple there is only one proposed suffix, costing
+$O(1/(M_xd^{2s-h}))$ before any event restrictions. Hence
+\begin{equation}\label{eq:suffixcap}
+           M_x=\Op(n^{s-h}/d^{2s-h})
+               =\Op(D^{s-Qh}\xi^h).
+\end{equation}
+Otherwise the ratio to this bound would diverge uniformly
+on a positive event along a subsequence. Taking predictions
+there and integrating the conditional estimate gives a
+contradiction. By stationarity $M_x$ has the required wedge law.
+
+Take $x=r-1$ for the first bound. If $Q\ge3$ and $r-2$
+is a gap, $x=r-3$ is a mark by isolation. Its predecessor
+exists since some $B$ gap must be farther in. At $Q=3$ this
+predecessor $r-4$ may itself be a gap. Now $s=3$ and $h=1$ in
+\eqref{eq:suffixcap} give $M_x=\Op(D^{3-Q}\xi)=\op(1)$, which
+is impossible. Reflect for the other end.
+
+For $2<Q<3$ there are no three consecutive marks. Hence the
+interval begins and ends with two marks. Its end runs are in
+$A$ and all its runs are whole, since cutting through a run
+would have left just one mark at an end. Let the final run
+have length $q$. Use the marked $B$ position just before this
+run for $x$. Then $s=2q+1$ and $h=q$, so
+\[
+                      M_x=\Op(D/W^q)=\Op(D^{1-qa}\xi^q).
+\]
+This tends to zero in probability if $q\ge p+1$. Thus $q=p$
+by \eqref{eq:runs}, and reflection proves the other assertion.
+\end{proof}
+
+\subsection{Making two labels adjacent}
+
+Choose disjoint consecutive marked pairs $(b,x)$ with
+$b\in A$ and $x\in B$. All are forward, $x=b+1$, except that
+we sometimes include the reversed pair $(r,r-1)$. Leave the
+position walk unchanged. Given this walk and all the ordinary
+labels except those at the selected $b$'s, draw the latter
+labels $f_b$ independently with laws $q_{b,g_x}$, where $g_x$
+is the ordinary label at $x$. Keep the notation $M_x=h(b,g_x)$
+for either orientation.
+
+The inverse-degree weights in \eqref{eq:q} ensure that $x$
+and $f_b$ are independent draws from the same law given $b,g_x$
+in the marginal on this block. In particular $f_b$ given $b$
+is an ordinary step even in an irregular host. The labels
+$f_b,g_x$ form an edge, so they take only $O(nd)$ pairs
+of values instead of $O(n^2)$. The codegree $M_x$ controls
+the cost of this change.
+
+\begin{lemma}\label{lem:order}
+Fix any $A$ position as a starting point. On a positive event
+along a subsequence we may require $M_x\ge L_0\to\infty$ for
+all pairs and $M_x\ge C_i$ whenever the gap $i$ lies between
+the starting point and $x$. The same assertion holds for any
+prescribed $L_0\to\infty$ reached with positive probability
+by an ordinary $B$-centred codegree. We may also insist on
+injectivity.
+\end{lemma}
+
+\begin{proof}
+Such a threshold exists by failure of tightness. Walk along
+the path in both directions from the starting point, taking
+two steps at a time. The first wedges on the two sides, when
+both present, are independent with the same law given their
+starting image. By Jensen both counts can be required to be
+at least $L_0$ on positive mass. Continue with nondecreasing
+counts in each direction. At a common $A$ position the incoming
+wedge read backwards and the next fresh wedge have the same
+conditional law before restrictions. The conditional upper
+tail of a random observation, including ties, has mass less
+than $\eta$ with probability at most $\eta$. Take $\eta$ less
+than half the current positive lower bound, pay that absolute
+loss and draw the next wedge with probability of success at
+least $\eta$.
+
+For a selected $x$ the other path neighbour of $x$ and $g_x$
+have identical laws given $b,x$ before restrictions. Remove
+the exceptional event where its path count has conditional
+upper tail less than a sufficiently small fixed $\eta$. This
+costs at most $\eta$ per pair, also when $b$ is to the right
+of $x$. Now draw the $g_x$ independently, requiring $M_x$ to
+dominate that path count. This retains positive mass. All new
+labels avoid collisions at cost $O(1/L_0)$ per vertex already
+drawn, and ordinary collisions cost $O(1/d)$.
+\end{proof}
+
+Taking the start at $l$ gives comparison with all earlier gaps.
+Occasionally we shall instead start near the last $B$ gap.
+We may impose the bounds in probability of Lemma~\ref{lem:cap}
+at sufficiently large constant multiples of their scales.
+The walk on the path has not changed.
+
+\subsection{Where registration can fail}
+
+On a positive part of the event from Lemma~\ref{lem:order} take
+maximal joint predictions from all the actual labels. Call a
+forward cut \emph{bad} if $b$ is free and $x$ predicted for a
+forward pair $(b,x)$. There can be several such cuts.
+
+\begin{lemma}\label{lem:free}
+Every free component is a singleton $B$ gap, a singleton reversed
+tip if present, or a component ending at the tail of a bad cut.
+\end{lemma}
+
+\begin{proof}
+No changed pair crosses a gap. On either side of a gap the
+changed labels use only that side's positions and independent
+randomness. The single-label marginal is ordinary at each
+position, so all hypotheses of Lemma~\ref{lem:recover} still
+hold. Thus no predicted gap borders a free component.
+
+An internal marked singleton has the usual three-neighbour
+bound unless it is a changed $b$. In that case the two path
+neighbours alone give a bounded list on positive mass by
+tightness in $A$. This also rules out a singleton $A$ gap.
+All remaining components except singleton $B$ gaps have
+distinct exit tails. Take such a component with no exit from
+a changed $b$ to its $x$. Its record is rich. Forget every
+label outside the component, summing out the kernels of all
+exterior $f_b$, even when $x$ is inside. Every changed label
+inside uses only inside data. Thus in this marginal all exit
+steps are fresh and independent. Lemma~\ref{lem:register}
+gives a contradiction. An exit from the reversed $b$ to its
+$x$ isolates the tip. Any other exceptional exit is a bad cut
+at the right boundary.
+\end{proof}
+
+\subsection{The last pair}
+
+We will use either a terminal forward pair or a reversed tip.
+For the first choice the end block, listed towards the right,
+is one of
+\[
+                         b,x,u
+                 \qquad\text{or}\qquad b,x,z,y,u .
+\]
+All positions shown are marked except for the gap $z$. Here
+$u=r$ with $b,u\in A$ and $x\in B$. No other pair meets this block.
+Write $g=g_x$ and $M=M_x$. Figure~\ref{fig:end} shows how
+the two repairs use the original image of $b$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=0.86cm,thick,every node/.style={font=\small}]
+\foreach \off/\n in {0/2,4/4}{
+\begin{scope}[xshift=\off cm]
+ \draw (0,0)--(\n,0);
+ \foreach \i/\tag in {0/{\widehat b},1/{x},\n/{u}}{
+  \fill (\i,0) circle(2pt) node[below=2pt] {$\tag$};
+ }
+ \foreach \i/\tag in {0/{f_b},1/{g},\n/{v}}{
+  \draw (\i,0)--(\i,1);
+  \draw[fill=white] (\i,1) circle(2.5pt) node[above=2pt] {$\tag$};
+ }
+ \ifnum\n=2
+  \draw[dashed,thin] (1,0) to[out=-45,in=90] (1.6,-1.15);
+  \draw[thin] (1.6,-1.15) circle(2.5pt) node[right=2pt] {$b_0$};
+ \else
+  \fill (2,0) circle(2pt) node[above=2pt] {$z$};
+  \fill (3,0) circle(2pt) node[above=2pt] {$y$};
+  \draw (3,0)--(3,-1.15);
+  \draw[dashed,thin] (1,0) to[out=-45,in=180] (3,-1.15);
+  \draw[fill=white] (3,-1.15) circle(2.5pt) node[right=2pt] {$b_0$};
+ \fi
+\end{scope}
+}
+\end{tikzpicture}
+\caption{One copy after the short and long repairs. Solid lines
+are tree edges. The dashed edge joins $x$ to the old image $b_0$
+of $b$. We choose a fresh image $\widehat b$ in each copy. Only
+the longer block keeps $b_0$ as a root, at $y$. The other roots
+are the open circles above the path.}\label{fig:end}
+\end{figure}
+
+\begin{lemma}\label{lem:repair}
+A terminal forward pair of either form cannot give a bad cut.
+\end{lemma}
+
+\begin{proof}
+Suppose a free component ends at $b$ and $x$ is predicted.
+The component has no other bad exit. It has a rich record by
+Lemma~\ref{lem:rich}. Retain its inner data including $f_b$,
+the condition $M\ge L_0$, and the exterior label $g$, which
+we shall keep at $x$. Forget the old data beyond $x$ and
+the exterior labels at the other end. In this marginal, given
+the inner data and $g$, the law of $x$ is still $q_{b,g}$.
+In particular the extra information $f_b$ costs no bias once
+$g$ is fixed.
+
+Draw a fresh common label $v$ for $u$ from $q_{b,g}$. In the
+longer block also draw a new $y$ from this same law,
+independently. For any two independent draws $X,Y$ given
+$b,g$ we have
+\begin{equation}\label{eq:opposite}
+        \Pr\big(M\ge L_0,\ h(X,Y)\le\sqrt{L_0}\big)
+                                      =O(1/\sqrt{L_0}).
+\end{equation}
+Indeed any assignment of $b,X,g,Y$ on $M\ge L_0$ costs
+$O(1/(nd^2L_0))$ by the ordinary wedge law and the last
+draw. For fixed $X,Y$ there are at most $h(X,Y)^2$ choices
+of $b,g$ and $\sum_{X,Y}h(X,Y)=O(nd^2)$. This gives
+\eqref{eq:opposite} by summation.
+
+For the shorter block require $h(x,v)>\sqrt{L_0}$. For the
+longer require $h(x,y),h(y,v)>\sqrt{L_0}$ and reserve the old
+$b$ as a common root at $y$. This last use of $b$ is legitimate.
+Some $B$ gap lies to the left of the block, so $b$ is internal
+in the interval. It cannot be a free singleton by tightness in
+$A$. Thus the other exit, if present, has a different tail.
+The reserved images are distinct from the inner labels and
+any other reference, apart from vanishing collision losses for
+the new draws.
+
+Register any ordinary exit as in Lemma~\ref{lem:register}.
+Given the inner data, $g,v$ and any register group, the member
+index is uniform and the draws $x$ and, when needed, $y$ are
+independent with law $q_{b,g}$, before testing richness. Thus
+the cap and group estimates of that lemma apply with additional
+loss $O(1/L_0)$ per forbidden vertex for these draws. By
+\eqref{eq:opposite} the tests of the new intersections cost
+$o(1)$ in absolute mass. Hence for some fixed data, common
+roots and group, a positive conditional mass consists of clean
+rich tuples passing the tests. Choose $k$ tuples with disjoint
+interiors as in that lemma. Use the rich records to realise
+the free component with fresh images of $b$ adjacent to the
+corresponding $x$. Finally choose $u$ in $N(x)\cap N(v)$ in
+the short block, or $z$ in $N(x)\cap N(y)$ and $u$ in
+$N(y)\cap N(v)$ in the long block. All these intersections
+can avoid the bounded list of used vertices. This gives the
+forbidden power.
+\end{proof}
+
+For the second choice take $(b',x')=(r,r-1)$ and write $f',g'$
+for their labels and $M'=h(b',g')$. All forward pairs are
+strictly to the left of $x'$. Then $x'$ must be predicted
+by Lemma~\ref{lem:free}. Otherwise its component would extend
+to the tip or end just before it, with no forward bad exit.
+The reversed tip itself has at most
+\begin{equation}\label{eq:reversecost}
+                          h(x',f')\le J
+\end{equation}
+possible images outside vanishing loss on $M'\ge L_0$, where
+$J=K_0 d^\theta$ is as in Lemma~\ref{lem:squares}. Indeed
+each assignment of $b',x',g',f'$ costs $O(1/(nd^2 L_0))$ on
+this event. Sum over $x',f'$ with $h(x',f')>J$, using
+\eqref{eq:square} to bound the total number of choices of
+$b',g'$ by $O(nd^2)$. We take this test before prediction.
+
+\subsection{Two estimates}
+
+Let $j=r-l+1$, let $\ell$ count the gaps of the interval,
+and let $T_0$ count the forward pairs. Write
+\[
+     B_*=\begin{cases}
+      1&\text{without a reversed tip},\\
+      J/(D L_0)&\text{with a reversed tip}.
+     \end{cases}
+\]
+In the following products $i$ runs over $B$ gaps and $x$ or $y$
+over the second positions of forward pairs.
+
+\begin{lemma}\label{lem:counts}
+If no forward cut is bad, the retained probability mass is
+bounded by a constant times the supremum over the retained
+assignments of
+\begin{equation}\label{eq:full}
+  B_* D^{j-(\ell+1)Q-T_0}\xi^{\ell+1}
+                    \frac{\prod_i C_i}{\prod_x M_x}.
+\end{equation}
+If the rightmost bad cut is at $(b,x)$, let $h$ count all
+gaps after $x$, let $t$ count the later forward pairs and put
+$E=r-x-Qh$. The analogous bound is a constant times the
+supremum of
+\begin{equation}\label{eq:bad}
+           B_*D^{E-t}\xi^h
+                   \frac{\prod_{i>x} C_i}{M_x\prod_{y>x} M_y}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First omit the reversed pair. There are $O(n^{j-\ell-T_0}d^{T_0})$
+label tuples, since the two labels of a pair are adjacent.
+For a fixed tuple in the first case, Lemma~\ref{lem:free}
+fixes every position except possibly singleton $B$ gaps.
+Both neighbours of each such gap are known, so there are
+at most $\prod_i C_i$ assignments. Each costs
+\[
+              O\left(\frac{1}{n d^{j-1+j-\ell-T_0}
+                                               \prod_x M_x}\right)
+\]
+by the position walk and the label kernels. The factors $M_x$
+and $C_i$ are determined by the labels and predictions.
+Multiplying and using \eqref{eq:scales} gives \eqref{eq:full}.
+
+For the second estimate $x$ is predicted. Every later position
+except possibly singleton $B$ gaps is predicted too, since any
+component beyond $x$ cannot have another bad exit. Work in the
+unrestricted law. Fix the prefix through $b$ including its
+changed label and fix $g_x$. The image of $x$ still has law
+$q_{b,g_x}$, and all later pairs lie entirely in the suffix.
+There are $O(n^{r-x-h-t}d^t)$ remaining label tuples. For each
+tuple the proposed $x$ and each assignment from there to the
+end have probability at most
+\[
+              O\left(\frac{1}{M_x\,d^{2(r-x)-h-t}
+                                          \prod_{y>x} M_y}\right).
+\]
+The remaining gaps cost at most $\prod_{i>x}C_i$ choices.
+Multiplication proves \eqref{eq:bad}. In particular we retain
+the factor $1/M_x$ of the cut itself. We did not condition on
+the cut being the last bad one.
+
+In either estimate including the reversed pair saves a factor
+$O(d/n)$ in the number of tuples and costs at most $O(d/L_0)$
+for the replacement of an ordinary label step. Use
+\eqref{eq:reversecost} to count the possible tip images.
+The product is the stated additional factor $O(B_*)$.
+\end{proof}
+
+We have reduced the problem to making \eqref{eq:full} and every
+applicable \eqref{eq:bad} tend to zero. We will \emph{match}
+a gap $i$ to a pair $x$ when $C_i\le M_x$ on our event, using
+distinct denominators within each estimate. This cancels the
+matched factors before taking the supremum. For $Q\ge3$ each
+unmatched gap costs at most a constant times $D$. The shorter
+spacings will use the stronger bound in Lemma~\ref{lem:cap}.
+Table~\ref{tab:pairs} summarises the matching choices.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llp{7.1cm}@{}}
+\toprule
+Spacing & Start of comparisons & Denominators used for $B$ gaps \\
+\midrule
+$Q>3$, usual & Left tip & Next pair to the right of each group. \\
+$Q>3$, long last spacing & & \\
+\quad nonintegral $Q$ & Left tip & Next pair, possibly after merging a final run. \\
+\quad integral $Q$ & Before last gap & Own pair on the left, terminal pair on the right. \\
+$Q=3$ & Before last gap & Same rule, with up to two $B$ gaps in a group. \\
+$2<Q<3$, usual & Left tip & Pair preceding the next run of $A$ gaps. \\
+$Q=5/2$, final $B$ triple & Between last two & Preceding pairs on the left and terminal pair on the right. \\
+\bottomrule
+\end{tabular}
+\caption{How to read the next two sections. In \eqref{eq:bad}
+$t$ counts only later pairs. The current pair supplies one more
+denominator, available when matching to the left.}\label{tab:pairs}
+\end{table}

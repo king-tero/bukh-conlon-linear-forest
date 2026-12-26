@@ -1,0 +1,11 @@
+{
+  "contracted_components": 12804,
+  "hall_subsets": 18940,
+  "low_trees": 2567,
+  "orientations": 18820,
+  "parent_lists": 5913,
+  "pendant_joins": 14259,
+  "restorations": 656540,
+  "retained_seeds": 25911,
+  "shared_tails": 231296
+}
